@@ -1,0 +1,1667 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>کسب درآمد</title>
+<style>
+:root{--ink:#111;--muted:#666;--line:#e8e8e8;--blue:#1688ff;--soft:#f7f7f7}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+button,a{font:inherit}
+.wrap{width:min(100% - 28px,520px);margin:0 auto;padding:24px 0 34px}
+.top{display:flex;justify-content:center;margin:8px 0 30px}
+.ig{display:inline-flex;align-items:center;gap:9px;color:#111;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:12px 19px;font-weight:700;background:#fff}
+.ig .glyph{font-size:20px}
+h1{font-size:29px;text-align:center;margin:8px 0 6px;letter-spacing:.5px}
+.subtitle{text-align:center;color:var(--muted);font-size:13px;margin:0 0 24px}
+.verified{color:var(--blue);font-size:.72em;vertical-align:middle}
+.packages{display:grid;gap:12px}
+.home-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.subscription-card,.code-card{width:100%;min-height:64px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;font-weight:700;font-size:16px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.subscription-card{background:#16a34a;border:2px solid #12813c;color:#fff}
+.subscription-card:active,.code-card:active,.main-entry:active{transform:scale(.99)}
+.subscription-card .verified{color:#fff;font-size:18px}
+.code-card{margin-top:0;padding:16px 15px;border:2px solid #7434bd;background:#853bd1;color:#fff}
+.main-entry{width:100%;margin-top:10px;min-height:64px;padding:16px;border:2px solid #0875df;border-radius:15px;background:#1688ff;color:#fff;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s,border-color .2s}
+.main-entry.activated{background:#dc2626;border-color:#a91414}
+
+.screen-flash{position:fixed;inset:0;z-index:15;background:rgba(255,70,70,.22);pointer-events:none;opacity:0}
+.screen-flash.play{animation:screenFlash 1s ease-out}
+@keyframes screenFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+
+.falling-message{height:0;overflow:hidden;text-align:center;color:#dc2626;font-weight:800;font-size:19px;opacity:0}
+.falling-message.show{height:55px;animation:dropIn .9s ease-out forwards}
+@keyframes dropIn{0%{transform:translateY(-45px);opacity:0}70%{transform:translateY(7px);opacity:1}100%{transform:translateY(0);opacity:1}}
+.plans-panel{display:none;margin-top:14px}
+.plans-panel.open{display:block}
+.plans-panel .subscription-list-title{font-size:19px;text-align:center;margin:0 0 14px}
+.plans-panel .footer{margin-top:22px}
+.guide-card{width:100%;margin-top:10px;min-height:58px;padding:15px;border:2px solid #d69e00;border-radius:14px;background:#facc15;color:#211900;font-weight:800;font-size:16px;cursor:pointer}
+.guide-page{display:none}
+.guide-page.active{display:block}
+.guide-content{margin-top:18px;border:1px solid #eadca8;border-radius:16px;padding:18px;background:#fffdf4;line-height:2.05;font-size:14px}
+.guide-content h2{text-align:center;margin:0 0 12px;font-size:21px;color:#8a5a00}
+.guide-content h3{margin:18px 0 8px;font-size:16px}
+.guide-content ul{padding-right:22px;margin:8px 0}
+.guide-content li{margin:8px 0}
+
+/* فقط کارت معرفی جدید در صفحه راهنما */
+.guide-promo-card{
+  width:100%;min-height:230px;margin:0 auto 22px;padding:24px 18px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;
+  text-align:center;border:4px solid #1688ff;border-radius:20px;
+  background:linear-gradient(145deg,#f8fbff,#eaf4ff);
+  color:#0875df;font-size:clamp(18px,4.7vw,23px);font-weight:900;line-height:2;
+  box-shadow:0 0 12px #1688ff88,inset 0 0 14px #1688ff18;
+  animation:guidePromoPulse 1.15s ease-in-out infinite alternate;
+}
+.guide-promo-badge{width:62px;height:62px;display:block;filter:drop-shadow(0 3px 5px #0875df55);}
+@keyframes guidePromoPulse{from{border-color:#1688ff;box-shadow:0 0 8px #1688ff66,inset 0 0 10px #1688ff12}to{border-color:#0057d9;box-shadow:0 0 24px #1688ffdd,inset 0 0 20px #1688ff30}}
+@media(prefers-reduced-motion:reduce){.guide-promo-card{animation:none}}
+.income-note{font-size:12px;color:#765d24;background:#fff4cf;padding:10px;border-radius:10px;margin-top:14px}
+.welcome-overlay{position:fixed;inset:0;z-index:20;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px}
+.welcome-overlay.hidden{display:none}
+.welcome-box{width:min(100%,360px);background:#fff;border-radius:20px;padding:24px;text-align:center;box-shadow:0 18px 50px #0003}
+.welcome-avatar{font-size:48px}
+.welcome-box h2{margin:8px 0;font-size:23px}
+.welcome-time{direction:ltr;font-variant-numeric:tabular-nums;color:#555;font-size:13px;margin:12px 0}
+.welcome-close{border:0;border-radius:12px;background:#111;color:#fff;padding:12px 25px;font-weight:700;cursor:pointer}
+
+.code-title{text-align:center;font-size:21px;margin:30px 0 18px;line-height:1.8}
+.code-input{width:100%;padding:15px;border:1px solid #ccc;border-radius:13px;font-size:17px;text-align:center;outline:none;background:#fff;color:#111}
+.code-input:focus{border-color:#9b6bd3;box-shadow:0 0 0 3px #9b6bd322}
+.code-submit{width:100%;margin-top:12px;padding:14px;border:0;border-radius:13px;background:#7041a6;color:#fff;font-weight:700;cursor:pointer}
+.code-error{min-height:26px;margin:14px 0 0;text-align:center;color:#d52222;font-weight:700;font-size:14px}
+.plan{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:right;background:#fff;color:#111;border:1px solid #dedede;border-radius:16px;padding:16px 15px;cursor:pointer;transition:.15s}
+.plan:active{transform:scale(.99);background:#fafafa}
+.planname{font-weight:700;font-size:15px}
+.price{font-size:14px;color:#333;margin-top:7px}
+.promo{white-space:nowrap;font-size:12px;color:#222;font-weight:700;background:#f5f5f5;border-radius:10px;padding:9px 10px}
+.arrow{font-size:20px;color:#777;margin-right:3px}
+.footer{margin-top:27px;text-align:center;color:#777;font-size:12px}
+.footer a{color:#111;font-weight:700;text-decoration:none;direction:ltr;display:inline-block;margin-top:7px}
+.page{display:none}
+.page.active{display:block}
+.back{border:0;background:#f3f3f3;border-radius:11px;padding:10px 14px;cursor:pointer;color:#111;font-weight:700}
+.detailhead{text-align:center;margin:30px 0 12px;font-size:22px}
+.instruction{text-align:center;color:#444;line-height:2;font-size:14px;margin:0 auto 20px;max-width:390px}
+.message{background:#f8f8f8;border:1px solid var(--line);border-radius:15px;padding:18px;line-height:2.1;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.copy{display:block;width:100%;margin-top:13px;padding:14px;border:0;border-radius:13px;background:#111;color:#fff;font-weight:700;cursor:pointer}
+.copy:active{opacity:.8}
+.contact{display:block;text-align:center;margin:20px 0 0;color:#111;text-decoration:none;font-weight:700;direction:ltr}
+.note{text-align:center;color:#777;font-size:11px;margin-top:8px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1}
+@media(min-width:480px){.wrap{padding-top:30px}.plan{padding:18px}}
+
+/* Added invitation feature and site background */
+body{
+  background-color:#fff;
+  background-image:none;
+  background-position:center center;
+  background-size:cover;
+  background-attachment:fixed;
+}
+.invite-card{width:100%;margin-top:10px;min-height:58px;padding:15px;border:2px solid #075fc5;border-radius:14px;background:linear-gradient(135deg,#1688ff,#0752b5);color:#fff;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 4px 12px #0752b533}
+.invite-page{min-height:calc(100vh - 48px)}
+.invite-panel{margin-top:16px;padding:22px 16px 24px;border-radius:22px;background:linear-gradient(160deg,#0878e8,#06449e);color:#fff;text-align:center;box-shadow:0 12px 30px #003b8060}
+.invite-heading{font-size:25px;font-weight:900}
+.invite-yellow-line{height:4px;width:78%;margin:16px auto 20px;border-radius:10px;background:linear-gradient(90deg,transparent,#ffdf35,#fff09a,#ffdf35,transparent)}
+.invite-score-label{font-size:16px;font-weight:700}
+.invite-score{font-size:52px;font-weight:900;line-height:1.35;color:#ffdf35;text-shadow:0 3px 0 #063778}
+.invite-lead{font-size:16px;font-weight:800;margin:12px 0 20px}
+.invite-rewards{display:grid;gap:10px}
+.invite-reward{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 13px;border:1px solid #ffffff70;border-radius:13px;background:#ffffff18;font-size:14px}
+.invite-reward strong{color:#ffe45c;white-space:nowrap}
+.invite-bottom{margin:24px 0 12px;font-size:17px;font-weight:900}
+.invite-copy{width:100%;padding:15px 12px;border:2px solid #ffdf35;border-radius:13px;background:#ffdf35;color:#15345d;font-weight:900;font-size:15px;cursor:pointer}
+.invite-copy:active{transform:scale(.99)}
+.invite-status{min-height:22px;margin:10px 0 0;font-size:13px;font-weight:700}
+.invite-disclaimer{margin:12px 0 0;color:#e3efff;font-size:11px;line-height:1.8}
+.invite-back{margin-bottom:4px}
+
+/* Larger cards and a more visible full-site background */
+.subscription-card,.code-card{min-height:92px;padding:22px 18px;font-size:18px;border-radius:18px}
+.main-entry{min-height:92px;padding:22px 18px;font-size:18px;border-radius:18px}
+.guide-card,.invite-card{min-height:82px;padding:21px 18px;font-size:18px;border-radius:18px}
+.home-actions{gap:14px}
+.packages{gap:16px}
+.plan{min-height:92px;padding:22px 20px;border-radius:18px}
+.planname{font-size:17px}
+.price{font-size:15px}
+.promo{font-size:13px;padding:11px 12px}
+.invite-panel{min-height:calc(100vh - 105px);padding:30px 20px 34px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.invite-heading{font-size:29px}
+.invite-score{font-size:64px}
+.invite-lead{font-size:19px;margin:18px 0 24px}
+.invite-rewards{gap:16px}
+.invite-reward{min-height:78px;padding:20px 17px;font-size:17px;border-radius:17px}
+.invite-bottom{margin:30px 0 8px;font-size:20px}
+@media(max-width:380px){
+  .subscription-card,.code-card,.main-entry{min-height:84px;font-size:16px}
+  .guide-card,.invite-card{min-height:76px;font-size:16px}
+  .plan{min-height:84px;padding:18px 14px}
+  .invite-reward{font-size:15px}
+}
+
+
+/* Admin counters and access */
+.home-actions{margin-top:22px}
+
+
+
+
+
+
+.forgot-word{border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:900;padding:0 2px;cursor:pointer}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Advertising entries and price page */
+.site-ad-button{width:100%;margin-top:10px;min-height:82px;padding:20px 16px;border:2px solid #596b20;border-radius:18px;background:#788b32;color:#fff;font-weight:900;font-size:18px;cursor:pointer}
+.services-ad-button{width:100%;margin-top:10px;min-height:100px;padding:18px 16px;border:2px solid #d63384;border-radius:19px;background:#ec4899;color:#fff;font-weight:900;font-size:19px;line-height:1.9;cursor:pointer}
+.advertising-page,.services-ad-page{min-height:calc(100vh - 48px)}
+.advertising-content{margin-top:18px;padding:24px 18px;border-radius:18px;background:#788b32;color:#fff;text-align:center;line-height:2.2;font-size:17px;font-weight:700}
+.advertising-content a,.services-ad-content a{color:inherit;font-weight:900;direction:ltr;display:inline-block;text-decoration:underline;text-underline-offset:4px}
+.services-ad-content{margin-top:16px;padding:22px 16px 26px;border-radius:20px;background:linear-gradient(160deg,#ff9b24,#f36b13);color:#fff;text-align:center;line-height:2.1;box-shadow:0 10px 26px #a94a1640}
+.services-ad-content h2{margin:0 0 12px;font-size:24px}
+.services-ad-content h3{margin:24px 0 12px;font-size:21px}
+.services-ad-content .ad-contact{font-size:17px;margin:8px 0 18px}
+.ad-price-list{display:grid;gap:9px;margin:12px 0 20px}
+.ad-price-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 12px;border:1px solid #ffffff80;border-radius:12px;background:#ffffff20;text-align:right;font-size:15px}
+.ad-price-row strong{white-space:nowrap}
+.ad-special{margin-top:22px;padding-top:8px;border-top:2px solid #ffffff70}
+.ad-special-note{font-weight:900;font-size:16px;margin-top:12px}
+
+/* First-visit name confirmation and persistent profile chip */
+.top-with-profile{align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.user-profile{min-height:48px;min-width:48px;max-width:70%;padding:6px 10px;border:1px solid #d8d8d8;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 2px 8px #0000000a}.user-profile.has-name{justify-content:flex-start}.user-profile-name{display:inline-block;max-width:190px;white-space:normal;overflow-wrap:anywhere}
+.user-profile-icon{font-size:21px;line-height:1}
+.user-profile-name{font-size:14px;font-weight:800;overflow-wrap:anywhere}
+.first-visit-name{width:100%;margin:12px 0 4px;padding:13px 12px;border:1px solid #d5d5d5;border-radius:11px;background:#fff;font:inherit;text-align:center;outline:none}
+.first-visit-name:focus{border-color:#1688ff;box-shadow:0 0 0 3px #1688ff20}
+.name-entry-error{min-height:20px;margin:2px 0 8px;color:#c22;font-size:12px}
+
+/* Clickable statistics and clearly identified demo name lists */
+.stat-clickable{font-family:inherit;cursor:pointer;flex-direction:column;gap:3px}
+.stat-clickable small{font-size:10px;font-weight:500;color:#1688ff;line-height:1.4}
+.stat-clickable:active{background:#eef6ff}
+
+
+
+
+
+
+
+
+
+
+/* Theme switch and restored animated borders / glow */
+.theme-toggle{position:fixed;top:12px;left:12px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid #d5d5d5;background:#fff;color:#111;box-shadow:0 3px 12px #0002;font-size:23px;cursor:pointer;display:grid;place-items:center}
+body.dark-mode{--ink:#f4f4f5;--muted:#b9bec8;--line:#3a3d45;background-color:#101116!important;background-image:none!important;color:#f4f4f5}
+body.dark-mode .ig,body.dark-mode .user-profile,body.dark-mode .plan,body.dark-mode .guide-content,body.dark-mode .welcome-box,body.dark-mode .message{background:#272b35;color:#fff;border-color:#555}
+body.dark-mode .plan .price,body.dark-mode .instruction{color:#d5d7de}
+body.dark-mode .back,body.dark-mode .theme-toggle{background:#272b35;color:#fff;border-color:#555}
+body.dark-mode .footer a,body.dark-mode .contact{color:#fff}
+.theme-toggle:active{transform:scale(.94)}
+.subscription-card,.code-card,.main-entry,.guide-card,.invite-card,.site-ad-button,.services-ad-button,.plan{position:relative;isolation:isolate;overflow:hidden}
+.subscription-card::before,.code-card::before,.main-entry::before,.guide-card::before,.invite-card::before,.site-ad-button::before,.services-ad-button::before,.plan::before{content:"";position:absolute;inset:-3px;border-radius:inherit;background:conic-gradient(from 0deg,var(--edge-a,#ff3b3b),var(--edge-b,#36d1ff),var(--edge-c,#a855f7),var(--edge-a,#ff3b3b));animation:cardOrbit 3.8s linear infinite;z-index:-1}
+.subscription-card::after,.code-card::after,.main-entry::after,.guide-card::after,.invite-card::after,.site-ad-button::after,.services-ad-button::after,.plan::after{content:"";position:absolute;inset:3px;border-radius:inherit;background:inherit;z-index:-1;pointer-events:none}
+.subscription-card{--edge-a:#22c55e;--edge-b:#a3e635;--edge-c:#06b6d4;box-shadow:0 0 12px #22c55e55}
+.code-card{--edge-a:#a855f7;--edge-b:#ec4899;--edge-c:#6366f1;box-shadow:0 0 14px #a855f766}
+.main-entry{--edge-a:#1688ff;--edge-b:#22d3ee;--edge-c:#6366f1;box-shadow:0 0 16px #1688ff77}
+.guide-card{--edge-a:#f59e0b;--edge-b:#fde047;--edge-c:#f97316;box-shadow:0 0 13px #f59e0b66}
+.invite-card{--edge-a:#0ea5e9;--edge-b:#38bdf8;--edge-c:#1d4ed8;box-shadow:0 0 14px #0ea5e966}
+.site-ad-button{--edge-a:#84cc16;--edge-b:#d9f99d;--edge-c:#15803d;box-shadow:0 0 14px #84cc1666}
+.services-ad-button{--edge-a:#ec4899;--edge-b:#f9a8d4;--edge-c:#9333ea;box-shadow:0 0 15px #ec489966}
+.plan:nth-child(3n+1){--edge-a:#f97316;--edge-b:#facc15;--edge-c:#ef4444;box-shadow:0 0 12px #f9731644}
+.plan:nth-child(3n+2){--edge-a:#8b5cf6;--edge-b:#c084fc;--edge-c:#ec4899;box-shadow:0 0 12px #8b5cf644}
+.plan:nth-child(3n){--edge-a:#06b6d4;--edge-b:#67e8f9;--edge-c:#2563eb;box-shadow:0 0 12px #06b6d444}
+@keyframes cardOrbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.subscription-card::before,.code-card::before,.main-entry::before,.guide-card::before,.invite-card::before,.site-ad-button::before,.services-ad-button::before,.plan::before{animation:none}}
+
+
+/* Lightweight ocean-blue 3D starfield and fixed sticky header tools */
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.72}
+.wrap{position:relative;z-index:1}
+.top.top-with-profile{position:sticky;top:0;z-index:30;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap;padding:8px 0;margin:0 0 24px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,125,155,.12)}
+.profile-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+.user-profile{max-width:145px;min-width:42px;padding:6px 8px}
+.user-profile-name{max-width:100px;font-size:12px}
+.theme-toggle{position:static;flex:0 0 44px;width:44px;height:44px;z-index:auto;border-color:#c5dce2;box-shadow:0 0 12px #00a6b855}
+.vip-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:48px}
+.vip-circle{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fff2b0 0,#f6d46b 25%,#c58a16 68%,#80500a 100%);border:2px solid #ffe7a0;color:#4b3000;font-size:12px;font-weight:1000;letter-spacing:.5px;box-shadow:0 0 12px #e6b83f99,inset 0 1px 5px #fff9}
+.vip-status{color:#dc2626;font-size:10px;font-weight:900;white-space:nowrap;line-height:1.2}
+body.dark-mode .top.top-with-profile{background:rgba(16,17,22,.88);border-bottom-color:#1d5362}
+body.dark-mode .vip-status{color:#ff6262}
+.subscription-card{background:linear-gradient(135deg,#3b2b08,#171306);border:2px solid #d6a82e;color:#ffdf80;--edge-a:#fff0a6;--edge-b:#d6a82e;--edge-c:#8b5e0b;box-shadow:0 0 17px #d6a82e77;text-shadow:0 1px 7px #ffdf8066}
+.subscription-card .verified{color:#ffdf80}
+.plans-panel .subscription-list-title{color:#c28a12;text-shadow:0 1px 9px #f4d36a88;font-weight:900}
+.main-entry{animation:mainEntryGlow 2.4s ease-in-out infinite;box-shadow:0 0 14px #1688ff99,0 0 28px #00b8d455}
+@keyframes mainEntryGlow{0%,100%{box-shadow:0 0 12px #1688ff88,0 0 22px #00b8d444}50%{box-shadow:0 0 22px #1688ffdd,0 0 38px #00c8e988,0 0 54px #1688ff44}}
+@media(max-width:390px){.top.top-with-profile{gap:5px}.profile-tools{gap:5px}.user-profile{max-width:112px}.user-profile-name{max-width:72px}.vip-circle{width:39px;height:39px}.theme-toggle{width:40px;height:40px;flex-basis:40px}}
+@media(prefers-reduced-motion:reduce){.main-entry{animation:none}}
+
+
+
+
+/* Top header links: Instagram with a smaller admin link underneath.
+   Keep the existing user profile, theme, and VIP controls unchanged. */
+.top-social-links{display:flex;flex:0 0 auto;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;min-width:94px}
+.top-instagram-link{display:flex;align-items:center;justify-content:center;min-height:39px;padding:8px 11px;border:1px solid #d9d9d9;border-radius:11px;background:#fff;color:#111;text-decoration:none;font-size:14px;font-weight:900;white-space:nowrap}
+.top-social-links .admin-active-square{display:flex;align-items:center;justify-content:center;min-width:0;min-height:27px;padding:4px 8px;border:1px solid #087c43;border-radius:8px;background:linear-gradient(135deg,#22c55e,#087c43);color:#fff;font-size:11px;font-weight:800;box-shadow:0 0 7px #22c55e33}
+body.dark-mode .top-instagram-link{background:#272b35;color:#fff;border-color:#555}
+@media(max-width:390px){.top-social-links{min-width:80px}.top-instagram-link{font-size:12px;padding:7px 8px}.top-social-links .admin-active-square{font-size:10px}}
+
+/* Site placement purchase flow */
+.site-slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.site-slot-card{min-height:132px;padding:14px 10px;border:1px solid rgba(232,203,255,.4);border-radius:17px;background:linear-gradient(145deg,rgba(74,34,105,.94),rgba(25,13,39,.97));color:#fff;font:inherit;font-weight:900;line-height:1.9;box-shadow:0 8px 24px #0004;cursor:pointer}
+.site-slot-card b{display:block;font-size:22px;color:#ffd66b;margin-top:5px}
+.site-slot-choice{display:flex;flex-direction:column;gap:13px;margin-top:22px}
+.site-slot-choice button,.site-slot-choice a{display:flex;align-items:center;justify-content:center;min-height:70px;padding:14px;border-radius:15px;border:1px solid rgba(232,203,255,.4);background:linear-gradient(145deg,rgba(74,34,105,.94),rgba(25,13,39,.97));color:#fff;text-decoration:none;font:inherit;font-weight:900;text-align:center}
+.site-slot-note{text-align:center;line-height:2;font-weight:800}
+@media(max-width:420px){.site-slot-grid{gap:9px}.site-slot-card{font-size:13px;padding:10px 7px;min-height:125px}}
+/* Smart payment flow */
+.admin-active-square,.smart-payment-square,.buy-subscriptions-square,.smart-plan-square{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  width:100%;min-height:88px;padding:18px 12px;border-radius:17px;
+  font-weight:900;font-size:17px;text-decoration:none;cursor:pointer;
+  box-shadow:0 5px 16px #00000012
+}
+.admin-active-square{min-width:118px;min-height:48px;padding:10px 15px;
+  border:2px solid #087c43;background:linear-gradient(135deg,#22c55e,#087c43);
+  color:#fff;box-shadow:0 0 13px #22c55e55}
+.smart-payment-square{margin-top:12px;border:2px solid #075fc5;
+  background:linear-gradient(135deg,#1688ff,#0752b5);color:#fff}
+.buy-subscriptions-square{margin-top:18px;border:2px solid #1688ff;
+  background:linear-gradient(135deg,#1688ff,#064db5);color:#fff}
+.smart-page-title{text-align:center;font-size:30px;font-weight:1000;margin:25px 0 18px}
+.smart-warning{color:#dc2626;text-align:center;font-size:13px;font-weight:900;line-height:2;margin:8px 0 18px}
+.telegram-square{display:flex;align-items:center;justify-content:center;min-height:76px;
+  border:2px solid #1688ff;border-radius:16px;background:#eaf4ff;color:#0752b5;
+  font-size:17px;font-weight:900;text-decoration:none;padding:14px}
+.smart-plans-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.smart-plan-square{min-height:104px;border:2px solid #1688ff;
+  background:linear-gradient(145deg,#fff,#eaf4ff);color:#0752b5}
+.smart-plan-square:active,.smart-payment-square:active,.buy-subscriptions-square:active{transform:scale(.985)}
+.payment-card-number{direction:ltr;text-align:center;font-size:22px;font-weight:900;
+  letter-spacing:1px;padding:18px 8px;border:2px dashed #1688ff;border-radius:15px;
+  background:#eff7ff;margin:18px 0}
+.paid-button{width:100%;margin-top:24px;min-height:62px;border:0;border-radius:15px;
+  background:#1688ff;color:#fff;font-size:18px;font-weight:900;cursor:pointer}
+.wait-panel{text-align:center;padding:22px 16px;margin-top:22px;border-radius:18px;
+  background:#f4f8ff;border:1px solid #cfe2ff;line-height:2}
+.wait-countdown{font-size:30px;font-weight:1000;color:#0752b5;direction:ltr;margin:14px 0}
+.payment-failed{display:none;color:#dc2626;font-size:19px;font-weight:1000;margin:18px 0}
+.payment-failed.show{display:block}
+
+
+/* Instagram advertising purchase flow and persistent payment countdown */
+.instagram-ad-entry{width:100%;margin-top:12px;min-height:88px;padding:18px;border:2px solid #c026d3;border-radius:17px;background:linear-gradient(135deg,#ec4899,#9333ea);color:#fff;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 5px 18px #9333ea44}
+.instagram-ad-entry:active{transform:scale(.985)}
+.ad-purchase-page .services-ad-content{margin-top:16px}
+.ad-price-row{cursor:pointer;transition:transform .15s,background .15s}
+.ad-price-row:active{transform:scale(.985);background:#ffffff35}
+.persistent-wait-title{font-size:25px!important;font-weight:1000!important;color:#0752b5!important;line-height:1.8}
+.persistent-wait-panel{min-height:250px;display:flex;flex-direction:column;justify-content:center}
+.payment-failed{font-size:25px!important;color:#dc2626!important;font-weight:1000!important}
+.detail-payment{margin-top:18px}
+.detail-payment .payment-card-number{margin:14px 0}
+.buy-without-hassle{margin-top:14px;text-align:center;font-size:15px;line-height:2;color:#111;font-weight:1000}
+body.dark-mode .buy-without-hassle{color:#fff}
+
+
+
+/* Neon purple visual refresh — presentation only; existing functionality is untouched. */
+:root{color-scheme:dark;--ink:#f7f1ff;--muted:#c5b6d9;--line:rgba(207,164,255,.22);--blue:#c084fc;--soft:#171022}
+html{background:#080510}
+body{color:#f7f1ff!important;background-color:#080510!important;background-image:radial-gradient(ellipse at 15% 8%,rgba(126,34,206,.24),transparent 38%),radial-gradient(ellipse at 88% 32%,rgba(88,28,135,.22),transparent 34%),linear-gradient(145deg,#080510 0%,#10091c 52%,#090512 100%)!important;background-attachment:fixed!important}
+#starfield{opacity:.9;filter:drop-shadow(0 0 5px #c084fc)}
+.wrap{animation:siteEnter .85s cubic-bezier(.2,.8,.2,1) both}
+@keyframes siteEnter{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.page.active{animation:pageEnter .42s ease both}
+@keyframes pageEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+h1,.smart-page-title,.detailhead,.code-title{color:#f4e8ff;text-shadow:0 0 18px rgba(192,132,252,.38)}
+.subtitle,.footer,.note,.price,.instruction{color:#c8b8d9!important}
+.top.top-with-profile{background:rgba(15,8,25,.78)!important;border-bottom:1px solid rgba(192,132,252,.22)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;border-radius:0 0 18px 18px}
+.top-instagram-link,.ig,.user-profile,.back,.theme-toggle{background:rgba(35,19,51,.76)!important;color:#f5eaff!important;border-color:rgba(192,132,252,.36)!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 5px 18px #0005}
+.subscription-card,.code-card,.main-entry,.guide-card,.invite-card,.site-ad-button,.services-ad-button,.plan,.smart-payment-square,.buy-subscriptions-square,.smart-plan-square,.instagram-ad-entry,.telegram-square,.paid-button,.copy,.code-submit,.invite-copy,.welcome-close{color:#fff!important;border:1px solid rgba(232,203,255,.35)!important;background:linear-gradient(145deg,rgba(74,34,105,.92),rgba(25,13,39,.96))!important;box-shadow:inset 0 1px rgba(255,255,255,.14),0 9px 28px rgba(0,0,0,.35),0 0 18px rgba(168,85,247,.22)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .18s ease,box-shadow .2s ease,filter .2s ease}
+.subscription-card{background:linear-gradient(145deg,rgba(104,55,18,.9),rgba(39,23,10,.95))!important;border-color:rgba(255,215,128,.5)!important;color:#ffe7a9!important}
+.code-card,.guide-card,.invite-card,.site-ad-button,.services-ad-button,.instagram-ad-entry{background:linear-gradient(135deg,rgba(126,34,206,.88),rgba(53,19,82,.96))!important}
+.main-entry,.smart-payment-square,.buy-subscriptions-square,.paid-button,.copy,.code-submit{background:linear-gradient(135deg,#a855f7,#6d28d9 55%,#3b0764)!important;border-color:#d8b4fe!important;box-shadow:0 0 12px #a855f788,0 0 30px #7e22ce55,inset 0 1px #ffffff55!important}
+.smart-payment-square{position:relative;isolation:isolate;overflow:hidden}
+.smart-payment-square::before{content:"";position:absolute;inset:-3px;border-radius:inherit;background:conic-gradient(from 0deg,#f0abfc,#7c3aed,#22d3ee,#c084fc,#f0abfc);animation:cardOrbit 3s linear infinite;z-index:-1}
+.smart-payment-square::after{content:"";position:absolute;inset:3px;border-radius:inherit;background:linear-gradient(135deg,#351052,#170a27);z-index:-1}
+.subscription-card:active,.code-card:active,.main-entry:active,.guide-card:active,.invite-card:active,.site-ad-button:active,.services-ad-button:active,.plan:active,.smart-payment-square:active,.buy-subscriptions-square:active,.smart-plan-square:active,.instagram-ad-entry:active,.paid-button:active,.copy:active,.telegram-square:active,.back:active{transform:perspective(700px) translateY(3px) rotateX(5deg) scale(.975)!important;filter:brightness(1.2);box-shadow:0 2px 7px #0008,0 0 25px #c084fc88!important}
+.plan,.smart-plan-square{background:linear-gradient(145deg,rgba(48,27,67,.88),rgba(20,12,31,.94))!important;color:#f7eaff!important;border-color:rgba(192,132,252,.35)!important}
+.plan .price,.price{color:#d9c7eb!important}.promo{background:rgba(192,132,252,.18)!important;color:#f3e8ff!important}
+.guide-content,.message,.wait-panel,.persistent-wait-panel,.welcome-box,.invite-panel,.ad-price-row,.income-note{background:rgba(31,17,45,.84)!important;color:#f4eaff!important;border:1px solid rgba(192,132,252,.28)!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 12px 30px #0005!important;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.guide-content h2,.guide-content h3{color:#e9c5ff!important}.income-note{color:#e7d6f5!important}
+.code-input,.payment-card-number{background:rgba(17,9,27,.9)!important;color:#fff!important;border-color:#a855f7!important;box-shadow:inset 0 2px 12px #0006,0 0 14px #9333ea22}
+.copy,.paid-button,.code-submit,.invite-copy,.welcome-close{border-radius:14px!important}
+.back{border:1px solid rgba(192,132,252,.4)!important}
+.buy-without-hassle{color:#ead7ff!important;text-shadow:0 0 12px #a855f766}
+.persistent-wait-title,.wait-countdown{color:#e9c5ff!important;text-shadow:0 0 15px #a855f799}
+.payment-failed,.payment-failed.show{color:#ff5b83!important;text-shadow:0 0 18px #ff174477}
+.footer a,.contact{color:#e9c5ff!important}
+.toast{background:#32134b!important;border:1px solid #c084fc!important;color:#fff!important;box-shadow:0 0 20px #9333ea66}
+.welcome-overlay{background:rgba(5,2,10,.82)!important;backdrop-filter:blur(8px)}
+.welcome-box h2{color:#f4e8ff}
+@media(prefers-reduced-motion:reduce){.wrap,.page.active{animation:none!important}.smart-payment-square::before{animation:none!important}}
+
+
+/* Reliable day/night palettes and readable text outlines */
+html { color-scheme: light; }
+body:not(.dark-mode) {
+  color-scheme: light !important;
+  --ink:#171022; --muted:#51465d; --line:rgba(35,18,53,.22); --soft:#f5effb;
+  background:#f7f3fb !important; color:#171022 !important;
+  background-image:radial-gradient(circle at 12% 8%,rgba(192,132,252,.18),transparent 30%),
+                   radial-gradient(circle at 88% 30%,rgba(168,85,247,.12),transparent 28%) !important;
+}
+body.dark-mode {
+  color-scheme: dark !important;
+  --ink:#f7f1ff; --muted:#c5b6d9; --line:rgba(207,164,255,.25); --soft:#171022;
+  background:#080510 !important; color:#f7f1ff !important;
+}
+body:not(.dark-mode) :is(h1,h2,h3,h4,p,span,label,strong,b,small,a,li,.instruction,.subtitle,.smart-page-title,.buy-without-hassle,.footer,.contact) {
+  -webkit-text-stroke:.28px #080510;
+  text-shadow:0 0 .35px #080510;
+}
+body.dark-mode :is(h1,h2,h3,h4,p,span,label,strong,b,small,a,li,.instruction,.subtitle,.smart-page-title,.buy-without-hassle,.footer,.contact) {
+  -webkit-text-stroke:.22px #080510;
+  text-shadow:0 0 .35px #080510;
+}
+/* Light mode: override fixed dark glass surfaces without changing layout or behavior */
+body:not(.dark-mode) .wrap,
+body:not(.dark-mode) .page { color:#171022 !important; }
+body:not(.dark-mode) .ig,
+body:not(.dark-mode) .user-profile,
+body:not(.dark-mode) .back,
+body:not(.dark-mode) .theme-toggle,
+body:not(.dark-mode) .top-instagram-link {
+  background:rgba(255,255,255,.94) !important; color:#21132f !important;
+  border-color:rgba(91,45,128,.28) !important;
+  box-shadow:0 5px 18px rgba(48,20,70,.12) !important;
+}
+body:not(.dark-mode) .guide-content,
+body:not(.dark-mode) .message,
+body:not(.dark-mode) .wait-panel,
+body:not(.dark-mode) .persistent-wait-panel,
+body:not(.dark-mode) .welcome-box,
+body:not(.dark-mode) .invite-panel,
+body:not(.dark-mode) .ad-price-row,
+body:not(.dark-mode) .income-note {
+  background:rgba(255,255,255,.96) !important; color:#21132f !important;
+  border-color:rgba(91,45,128,.2) !important;
+}
+body:not(.dark-mode) .guide-content *,
+body:not(.dark-mode) .message *,
+body:not(.dark-mode) .wait-panel *,
+body:not(.dark-mode) .persistent-wait-panel *,
+body:not(.dark-mode) .welcome-box *,
+body:not(.dark-mode) .invite-panel *,
+body:not(.dark-mode) .ad-price-row *,
+body:not(.dark-mode) .income-note * { color:#21132f; }
+body:not(.dark-mode) .instruction,
+body:not(.dark-mode) .subtitle,
+body:not(.dark-mode) .plan .price,
+body:not(.dark-mode) .price,
+body:not(.dark-mode) .footer a,
+body:not(.dark-mode) .contact { color:#352342 !important; }
+body:not(.dark-mode) .payment-card-number,
+body:not(.dark-mode) #smartCardNumber,
+body:not(.dark-mode) #adCheckoutPage .payment-card-number,
+body:not(.dark-mode) .detail-payment .payment-card-number {
+  display:block !important; visibility:visible !important; opacity:1 !important;
+  background:#fff !important; color:#171022 !important;
+  -webkit-text-fill-color:#171022 !important;
+  border:2px dashed #7e22ce !important;
+  text-shadow:none !important; -webkit-text-stroke:0 !important;
+  box-shadow:0 4px 18px rgba(126,34,206,.13) !important;
+}
+body:not(.dark-mode) .code-input {
+  background:#fff !important; color:#171022 !important;
+  -webkit-text-fill-color:#171022 !important; border-color:#7e22ce !important;
+}
+body:not(.dark-mode) .wait-countdown { color:#4c1d75 !important; }
+body:not(.dark-mode) .persistent-wait-title { color:#4c1d75 !important; }
+body:not(.dark-mode) .payment-failed,
+body:not(.dark-mode) .payment-failed.show { color:#c1124a !important; }
+body.dark-mode .payment-card-number,
+body.dark-mode #smartCardNumber,
+body.dark-mode #adCheckoutPage .payment-card-number,
+body.dark-mode .detail-payment .payment-card-number {
+  display:block !important; visibility:visible !important; opacity:1 !important;
+  background:#170d22 !important; color:#fff !important;
+  -webkit-text-fill-color:#fff !important; border-color:#c084fc !important;
+}
+body.dark-mode .guide-content,
+body.dark-mode .message,
+body.dark-mode .wait-panel,
+body.dark-mode .persistent-wait-panel,
+body.dark-mode .welcome-box,
+body.dark-mode .invite-panel,
+body.dark-mode .ad-price-row,
+body.dark-mode .income-note { color:#f4eaff !important; }
+body.dark-mode .theme-toggle { background:#271638 !important; color:#fff !important; }
+
+
+/* Purchase history - isolated additions */
+.my-purchases-button{display:block;width:min(92%,420px);margin:12px auto 16px;padding:13px 18px;border:1px solid #d8b4fe;border-radius:15px;background:linear-gradient(135deg,#7e22ce,#3b0764);color:#fff;font-weight:900;font-size:16px;box-shadow:0 0 15px #9333ea66;cursor:pointer}
+.my-purchases-list{display:grid;gap:12px;margin:18px auto;max-width:620px}
+.my-purchase-item{padding:16px;border:1px solid rgba(192,132,252,.5);border-radius:16px;background:rgba(35,17,52,.78);color:#f4eaff;box-shadow:0 8px 22px #0003;cursor:pointer;text-align:right;width:100%;font:inherit}
+.my-purchase-item strong{display:block;margin-bottom:8px;font-size:17px}
+.my-purchase-item span{display:block;line-height:1.9}
+.my-purchases-empty{padding:28px 16px;text-align:center;border:1px dashed #a855f7;border-radius:16px;font-weight:900;font-size:19px;color:inherit}
+body:not(.dark-mode) .my-purchase-item{background:rgba(255,255,255,.96);color:#241333}
+.my-purchase-detail{max-width:620px;margin:18px auto;padding:24px 18px;text-align:center;border:1px solid rgba(192,132,252,.55);border-radius:18px;background:rgba(35,17,52,.78);color:#f4eaff;box-shadow:0 8px 24px #0003}
+.my-purchase-detail[hidden]{display:none!important}
+.my-purchase-detail h2{margin:0 0 18px;font-size:21px}
+.my-purchase-detail .purchase-review-time{font-size:24px;font-weight:1000;line-height:1.9}
+.my-purchase-detail .purchase-expired{font-size:clamp(30px,8vw,48px);font-weight:1000;color:#ff1f35;line-height:1.5;text-shadow:0 0 16px #ff1f3566}
+.my-purchase-detail .purchase-detail-back{margin-top:18px;padding:11px 22px;border:0;border-radius:12px;background:#7e22ce;color:#fff;font-weight:900;cursor:pointer}
+body:not(.dark-mode) .my-purchase-detail{background:rgba(255,255,255,.97);color:#241333}
+
+/* Payment proof controls - isolated additions */
+.payment-proof-tools{margin-top:18px;padding:14px;border:1px solid rgba(192,132,252,.35);border-radius:18px;background:rgba(35,17,52,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.payment-proof-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.payment-proof-button,.payment-proof-confirm{width:100%;min-height:54px;padding:12px;border:1px solid #d8b4fe;border-radius:14px;color:#fff;font-weight:900;font-size:15px;cursor:pointer;background:linear-gradient(135deg,rgba(168,85,247,.88),rgba(59,7,100,.96));box-shadow:inset 0 1px #ffffff55,0 0 12px #a855f788,0 8px 20px #0005;backdrop-filter:blur(12px);transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.payment-proof-button:active,.payment-proof-confirm:active{transform:perspective(700px) translateY(3px) rotateX(5deg) scale(.975);filter:brightness(1.2);box-shadow:0 2px 7px #0008,0 0 25px #c084fc88}
+.payment-proof-panel{margin-top:13px;padding:15px;border:1px solid rgba(192,132,252,.45);border-radius:15px;background:rgba(17,9,27,.82);color:#f4eaff;box-shadow:0 0 18px rgba(168,85,247,.2)}
+.payment-proof-panel[hidden]{display:none!important}
+.payment-proof-panel h2{margin:4px 0 16px;text-align:center;font-size:clamp(18px,4vw,24px);line-height:1.9;color:#f4e8ff;text-shadow:0 0 14px #a855f788}
+.payment-proof-label{display:block;margin:10px 0 7px;font-weight:800;color:inherit}
+.payment-proof-input,.payment-proof-file{box-sizing:border-box;width:100%;padding:13px;border:1px solid #a855f7;border-radius:11px;background:rgba(17,9,27,.9);color:#fff;font:inherit}
+.payment-proof-confirm{margin-top:12px;min-height:48px}
+.payment-proof-confirm:disabled{opacity:.5;cursor:not-allowed}
+.payment-proof-status{margin:10px 0 0;line-height:1.9;font-weight:800;color:#d8b4fe}
+.payment-proof-preview{display:block;max-width:100%;max-height:300px;object-fit:contain;margin:12px auto;border:1px solid #c084fc;border-radius:12px;box-shadow:0 0 16px #9333ea55}
+body:not(.dark-mode) .payment-proof-tools{background:rgba(245,239,251,.9);color:#241333;border-color:rgba(126,34,206,.35)}
+body:not(.dark-mode) .payment-proof-panel{background:rgba(255,255,255,.96);color:#241333}
+body:not(.dark-mode) .payment-proof-panel h2{color:#4c1d75}
+body:not(.dark-mode) .payment-proof-input{background:#fff;color:#171022}
+@media(max-width:420px){.payment-proof-actions{grid-template-columns:1fr}.payment-proof-button{min-height:50px}}
+
+
+
+/* Large-page advertising mediator: isolated feature */
+.mediator-entry{position:relative;isolation:isolate;overflow:hidden;width:100%;margin-top:11px;min-height:84px;padding:20px 16px;border:0;border-radius:18px;background:linear-gradient(135deg,#102b50,#101426);color:#fff;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 0 16px #1688ff55}
+.mediator-entry::before{content:"";position:absolute;inset:-3px;border-radius:inherit;background:conic-gradient(from 0deg,#1688ff,#22d3ee,#6366f1,#1688ff);animation:cardOrbit 3.8s linear infinite;z-index:-1}
+.mediator-entry::after{content:"";position:absolute;inset:3px;border-radius:inherit;background:linear-gradient(135deg,#102b50,#101426);z-index:-1;pointer-events:none}
+.mediator-entry:active{transform:perspective(700px) translateY(3px) rotateX(5deg) scale(.975);filter:brightness(1.2)}
+@media(prefers-reduced-motion:reduce){.mediator-entry::before{animation:none}}
+.mediator-page{min-height:calc(100vh - 48px)}
+.mediator-title{text-align:center;margin:25px 0;color:#1688ff!important;font-size:27px}
+.mediator-intro{padding:22px 18px;border:1px solid #1688ff66;border-radius:19px;background:linear-gradient(145deg,#102b50,#101426);color:#fff;text-align:center;line-height:2;font-weight:800}
+.mediator-big{font-size:44px;font-weight:1000;color:#36a0ff;text-shadow:0 0 18px #1688ff88}
+.mediator-intro p{margin:8px 0 0;font-size:16px}
+.mediator-list-title{text-align:center;margin:24px 0 13px;color:inherit}
+.mediator-profiles{display:grid;gap:12px}
+.mediator-profile-card{width:100%;display:flex;align-items:center;gap:13px;padding:13px;border:1px solid #1688ff66;border-radius:16px;background:rgba(255,255,255,.94);color:#20132d;text-align:right;cursor:pointer;font:inherit;box-shadow:0 5px 16px #00000012}
+.mediator-avatar{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#1688ff,#7535c5);color:#fff;font-size:19px;font-weight:1000;overflow:hidden}
+.mediator-avatar-img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.mediator-detail-avatar-img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.mediator-card-info{min-width:0;flex:1}
+.mediator-card-info strong{display:block;font-size:16px;overflow-wrap:anywhere}
+.mediator-card-info small{display:block;margin-top:5px;color:#51465d;line-height:1.7}
+.mediator-profile-detail{margin-top:22px;padding:20px 16px;border:1px solid #1688ff66;border-radius:18px;background:rgba(255,255,255,.96);color:#21132f;text-align:center}
+.mediator-detail-avatar{width:94px;height:94px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#1688ff,#7535c5);color:white;font-size:30px;font-weight:1000}
+.mediator-profile-detail h2{margin:8px 0}
+.mediator-profile-detail p{line-height:2;overflow-wrap:anywhere}
+.mediator-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:17px 0}
+.mediator-stat{padding:12px 8px;border-radius:12px;background:#edf5ff;color:#123b70;line-height:1.8}
+.mediator-contact-note{padding:13px;border-radius:12px;background:#edf5ff;line-height:1.9}
+.mediator-footnote{font-size:11px;color:#8b7b99;text-align:center;line-height:1.8;margin-top:14px}
+body.dark-mode .mediator-profile-card,body.dark-mode .mediator-profile-detail{background:#21152f;color:#f4eaff;border-color:#65428b}
+body.dark-mode .mediator-card-info small{color:#d2c2e2}
+body.dark-mode .mediator-stat,body.dark-mode .mediator-contact-note{background:#302044;color:#f4eaff}
+
+
+/* Requested visual treatment: 3D glowing main-entry with four inward arrows. */
+.main-entry-wrap{
+  position:relative;
+  margin:24px 12px 25px;
+  padding:0;
+  perspective:900px;
+  isolation:isolate;
+}
+.main-entry-wrap .main-entry{
+  margin:0;
+  min-height:100px;
+  position:relative;
+  z-index:2;
+  transform:translateZ(18px);
+  border:2px solid #d8b4fe!important;
+  border-radius:20px!important;
+  color:#fff!important;
+  background:linear-gradient(155deg,#60a5fa 0%,#2563eb 32%,#6d28d9 72%,#3b0764 100%)!important;
+  box-shadow:
+    inset 0 3px 2px #ffffffa8,
+    inset 0 -7px 12px #16052f99,
+    0 7px 0 #24104b,
+    0 12px 24px #0008,
+    0 0 22px #60a5fa,
+    0 0 42px #8b5cf6aa!important;
+  text-shadow:0 2px 2px #16052f,0 0 12px #fff9;
+  letter-spacing:.2px;
+  animation:mainEntry3DShine 2.8s ease-in-out infinite;
+}
+.main-entry-wrap .main-entry::before{
+  content:"";
+  position:absolute;
+  inset:2px;
+  z-index:-1;
+  border-radius:16px;
+  background:linear-gradient(115deg,transparent 15%,#ffffff22 35%,#ffffff88 48%,#ffffff18 60%,transparent 78%);
+  transform:translateX(-120%);
+  animation:mainEntrySweep 3.2s ease-in-out infinite;
+  pointer-events:none;
+}
+.main-entry-wrap .entry-arrow{
+  position:absolute;
+  z-index:3;
+  color:#fef08a;
+  font-size:29px;
+  line-height:1;
+  font-weight:1000;
+  filter:drop-shadow(0 3px 0 #4c1d95) drop-shadow(0 0 9px #facc15);
+  text-shadow:0 2px 0 #713f12;
+  pointer-events:none;
+  animation:entryArrowPulse 1s ease-in-out infinite alternate;
+}
+.entry-arrow-top{top:-25px;left:50%;transform:translateX(-50%)}
+.entry-arrow-bottom{bottom:-25px;left:50%;transform:translateX(-50%)}
+.entry-arrow-left{left:-24px;top:50%;transform:translateY(-50%)}
+.entry-arrow-right{right:-24px;top:50%;transform:translateY(-50%)}
+@keyframes mainEntry3DShine{
+  0%,100%{filter:brightness(1);transform:translateY(0) translateZ(18px);box-shadow:inset 0 3px 2px #ffffffa8,inset 0 -7px 12px #16052f99,0 7px 0 #24104b,0 12px 24px #0008,0 0 22px #60a5fa,0 0 42px #8b5cf6aa}
+  50%{filter:brightness(1.2);transform:translateY(-2px) translateZ(24px);box-shadow:inset 0 3px 3px #ffffffcc,inset 0 -7px 12px #16052f99,0 9px 0 #24104b,0 16px 30px #0009,0 0 30px #93c5fd,0 0 58px #a78bfa}
+}
+@keyframes mainEntrySweep{0%,18%{transform:translateX(-120%);opacity:0}35%{opacity:1}68%,100%{transform:translateX(120%);opacity:0}}
+@keyframes entryArrowPulse{from{filter:drop-shadow(0 2px 0 #4c1d95) drop-shadow(0 0 5px #facc15);opacity:.65}to{filter:drop-shadow(0 4px 0 #4c1d95) drop-shadow(0 0 14px #fff176);opacity:1}}
+.mediator-reserve-link{
+  display:block;
+  margin-top:16px;
+  color:#fff!important;
+  background:linear-gradient(135deg,#1688ff,#0752b5);
+  border:1px solid #8cc8ff;
+  border-radius:13px;
+  text-decoration:none!important;
+  text-align:center;
+  font-weight:1000;
+  padding:14px 18px;
+  box-shadow:0 5px 16px #1688ff55,inset 0 1px #ffffff88;
+}
+.mediator-reserve-link:active{transform:translateY(2px);filter:brightness(1.15)}
+body:not(.dark-mode) .mediator-reserve-link{color:#fff!important}
+@media(prefers-reduced-motion:reduce){
+  .main-entry-wrap .main-entry,.main-entry-wrap .main-entry::before,.main-entry-wrap .entry-arrow{animation:none!important}
+}
+
+
+
+/* Mediator profile action links — isolated feature styles */
+.mediator-detail-actions{display:grid;gap:10px;margin-top:14px}
+.mediator-profile-link{display:block;text-align:center;padding:13px 15px;border-radius:13px;text-decoration:none;font-weight:900;color:#fff!important;background:linear-gradient(135deg,#1688ff,#0752b5);border:1px solid #8cc8ff}
+.mediator-profile-link.mediator-reserve-link{background:linear-gradient(135deg,#7e22ce,#4c1d95);border-color:#d8b4fe}
+.mediator-detail-actions a:active{transform:translateY(2px)}
+
+/* Mediator tier navigation — isolated to mediator feature */
+.mediator-tier-tabs{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0 20px}
+.mediator-tier-tab{width:100%;min-height:62px;padding:14px 18px;border:2px solid #1688ff;border-radius:16px;background:linear-gradient(135deg,#102b50,#101426);color:#fff;font-size:23px;font-weight:1000;cursor:pointer;box-shadow:0 0 14px #1688ff33;transition:transform .18s,box-shadow .18s,background .18s}
+.mediator-tier-tab[data-tier="million"]{font-size:38px;min-height:86px;text-shadow:0 0 16px #1688ff}
+.mediator-tier-tab.active{background:linear-gradient(135deg,#1688ff,#0752b5);box-shadow:0 0 22px #1688ff99, inset 0 1px #ffffff66}
+.mediator-tier-tab:active{transform:scale(.985)}
+@media(min-width:560px){.mediator-tier-tabs{grid-template-columns:1fr 1fr 1fr}.mediator-tier-tab{font-size:19px}.mediator-tier-tab[data-tier="million"]{font-size:26px}}
+
+
+.main-entry-wrap .many-entry-arrows{position:absolute;inset:-48px -18px;z-index:4;pointer-events:none}
+.main-entry-wrap .many-entry-arrows span{position:absolute;left:50%;top:50%;font-size:15px;line-height:1;color:#fff176;text-shadow:0 0 5px #facc15;animation:manyArrowBlink .9s ease-in-out infinite alternate;will-change:opacity}
+@keyframes manyArrowBlink{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.main-entry-wrap .many-entry-arrows span{animation:none}}
+
+</style>
+</head>
+<body>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<main class="wrap">
+  <section id="home" class="page active">
+    <div class="top top-with-profile">
+      <div class="top-social-links">
+        <a class="top-instagram-link" href="https://www.instagram.com/auto_jngnde/" target="_blank" rel="noopener">اینستاگرام</a>
+        <a class="admin-active-square" href="https://t.me/Amir1instagram" target="_blank" rel="noopener">ادمین فعال</a>
+      </div>
+      <div class="profile-tools">
+        <div class="user-profile" id="userProfile" aria-live="polite">
+          <span class="user-profile-icon">👤</span><span class="user-profile-name" id="userProfileName"></span>
+        </div>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر حالت شب و روز" title="حالت شب و روز"><span id="themeIcon">☀️</span></button>
+        <div class="vip-wrap" aria-label="وضعیت VIP: فعال نیست">
+          <div class="vip-circle">VIP</div>
+          <span class="vip-status">فعال نیست</span>
+        </div>
+      </div>
+    </div>
+    <button class="my-purchases-button" id="openMyPurchases" type="button">🛍️ خرید های شما</button>
+<div class="home-actions">
+      <button class="subscription-card" id="openPlans">اشتراک‌ها <span class="verified">✓</span></button>
+      <button class="code-card" id="openCode">وارد کردن کد اشتراک</button>
+    </div>
+    <div class="main-entry-wrap">
+      <span class="entry-arrow entry-arrow-top" aria-hidden="true">⬇</span>
+      <span class="entry-arrow entry-arrow-bottom" aria-hidden="true">⬆</span>
+      <span class="entry-arrow entry-arrow-left" aria-hidden="true">➡</span>
+      <span class="entry-arrow entry-arrow-right" aria-hidden="true">⬅</span>
+      <div class="many-entry-arrows" id="manyEntryArrows" aria-hidden="true"></div>
+      <button class="main-entry" id="mainEntry">ورود به صفحه بزرگ اصلی</button>
+    </div>
+<button class="smart-payment-square" id="openSmartPayment">پرداخت هوشمند</button>
+    <div class="falling-message" id="fallingMessage">اشتراک خریداری کنید</div>
+<button class="guide-card" id="openGuide">📘 راهنما</button>
+    <button class="site-ad-button" id="openSiteAds">تبلیغات در سایت</button>
+    <button class="mediator-entry" id="openMediatorPage" type="button">واسطه پیج های بزرگ</button>
+<section class="plans-panel" id="plansPanel">
+      <h2 class="subscription-list-title">پلن‌های اشتراک</h2>
+      <div class="packages" id="plans"></div>
+      <div class="footer">جهت خرید و هماهنگی در اینستاگرام پیام بده
+        <br><a href="https://t.me/Amir1instagram" target="_blank" rel="noopener">ادمین فعال</a>
+        <p class="buy-without-hassle">✨ برای خرید بدون دردسر، در صفحه اصلی از قسمت «پرداخت هوشمند» اشتراک را خریداری کنید. ✨</p>
+      </div>
+    </section>
+  </section>
+
+  <section id="siteAdsPage" class="page advertising-page">
+    <button class="back" id="backSiteAds">→ بازگشت به صفحه اصلی</button>
+    <div class="advertising-content">
+      برای تبلیغات محصولات شما و پیج یا در هر نوع کاری که می‌خواهید در این سایت در دید کاربران باشد، در پیج اینستاگرام زیر پیام بدهید.
+      <p><a href="https://t.me/Amir1instagram" target="_blank" rel="noopener">ادمین فعال</a></p>
+      <button class="buy-subscriptions-square" id="openSiteSlots" type="button">خریداری و مشاهده جایگاه</button>
+    </div>
+  </section>
+
+  <section id="siteSlotsPage" class="page">
+    <button class="back" id="backSiteSlots">→ بازگشت به تبلیغات در سایت</button>
+    <h1 class="smart-page-title">خریداری و مشاهده جایگاه</h1>
+    <div class="site-slot-grid" id="siteSlotGrid">
+      <button class="site-slot-card" type="button" data-slot="در صفحه اصلی و بزرگ سایت به مدت ۲۴ ساعت">در صفحه اصلی و بزرگ سایت به مدت ۲۴ ساعت<b>۲۷۰۰ تومان</b></button>
+      <button class="site-slot-card" type="button" data-slot="در قسمت بالای سایت کنار نام کاربری به مدت ۲۴ ساعت">در قسمت بالای سایت کنار نام کاربری به مدت ۲۴ ساعت<b>۲۰۰۰ تومان</b></button>
+      <button class="site-slot-card" type="button" data-slot="در ۱ ثانیه اول ثابت با هر ورود در سایت">در ۱ ثانیه اول ثابت با هر ورود در سایت<b>۱۸۰۰ تومان</b></button>
+      <button class="site-slot-card" type="button" data-slot="بالای بقیه گزینه‌ها در قسمت بالای صفحه به مدت ۲۴ ساعت">بالای بقیه گزینه‌ها در قسمت بالای صفحه به مدت ۲۴ ساعت<b>۱۰۰۰ تومان</b></button>
+    </div>
+  </section>
+
+  <section id="siteSlotOptionsPage" class="page">
+    <button class="back" id="backSiteSlotOptions">→ بازگشت به جایگاه‌ها</button>
+    <h1 class="smart-page-title">روش خرید جایگاه</h1>
+    <div class="message" id="siteSlotSelected" style="text-align:center;font-weight:900"></div>
+    <div class="site-slot-choice">
+      <a href="https://t.me/Amir1instagram" target="_blank" rel="noopener">ارتباط و خرید از ادمین</a>
+      <button id="siteSlotSmartBuy" type="button">خرید هوشمند</button>
+    </div>
+  </section>
+
+  <section id="siteSlotCheckoutPage" class="page">
+    <button class="back" id="backSiteSlotCheckout">→ بازگشت به روش خرید</button>
+    <h1 class="smart-page-title">پرداخت هوشمند جایگاه</h1>
+    <div class="message" id="siteSlotCheckoutTitle" style="text-align:center;font-weight:900"></div>
+    <p class="instruction">مبلغ را به شماره کارت زیر واریز کنید. ارسال عکس رسید و کد پیگیری اختیاری است؛ برای ثبت زمان، روی «پرداخت کردم» بزنید.</p>
+    <div class="payment-card-number">6037701214060631</div>
+    <button class="copy" id="copySiteSlotCard" type="button">📋 کپی شماره کارت</button>
+    <div class="payment-proof-tools" data-payment-proof="siteSlot">
+      <div class="payment-proof-actions">
+        <button type="button" class="payment-proof-button" data-proof-open="code">🧾 کد پیگیری پرداخت</button>
+        <button type="button" class="payment-proof-button" data-proof-open="image">🖼️ ارسال عکس</button>
+      </div>
+      <section class="payment-proof-panel" data-proof-panel="code" hidden>
+        <h2>کد پیگیری (اختیاری)</h2>
+        <label class="payment-proof-label">کد پیگیری پرداخت</label>
+        <input type="text" class="payment-proof-input" data-proof-code-input inputmode="numeric" autocomplete="off" placeholder="کد پیگیری را وارد کنید">
+        <button type="button" class="payment-proof-confirm" data-proof-code-confirm>تأیید</button>
+        <p class="payment-proof-status" data-proof-code-status aria-live="polite"></p>
+      </section>
+      <section class="payment-proof-panel" data-proof-panel="image" hidden>
+        <h2>ارسال عکس رسید (اختیاری)</h2>
+        <label class="payment-proof-label">انتخاب عکس از گالری یا فایل‌ها</label>
+        <input type="file" class="payment-proof-file" data-proof-file accept="image/*">
+        <img class="payment-proof-preview" data-proof-preview alt="پیش‌نمایش رسید انتخاب‌شده" hidden>
+        <button type="button" class="payment-proof-confirm" data-proof-image-confirm disabled>ثبت عکس</button>
+        <p class="payment-proof-status" data-proof-image-status aria-live="polite"></p>
+      </section>
+    </div>
+    <button class="paid-button" id="siteSlotPaidButton" type="button">پرداخت کردم</button>
+  </section>
+  <section id="servicesAdsPage" class="page services-ad-page">
+    <button class="back" id="backServicesAds">→ بازگشت به صفحه اصلی</button>
+    <div class="services-ad-content">
+      <div class="ad-contact">برای تبلیغات در پیج @auto_jngnde به پیج <a href="https://t.me/Amir1instagram" target="_blank" rel="noopener">ادمین فعال</a> پیام دهید</div>
+      <h2>لیست قیمت🤩🔥</h2>
+      <div class="ad-price-list">
+        <div class="ad-price-row"><span>استوری ۲۴ ساعته</span><strong>560 تومان</strong></div>
+        <div class="ad-price-row"><span>استوری ۴۸ ساعته</span><strong>999 تومان</strong></div>
+        <div class="ad-price-row"><span>پست ۲۴ ساعته</span><strong>1,250 تومان</strong></div>
+        <div class="ad-price-row"><span>پست ۴۸ ساعته</span><strong>1,890 تومان</strong></div>
+      </div>
+      <div class="ad-special">
+        <h3>ویژه🟢🟢</h3>
+        <div class="ad-price-list">
+          <div class="ad-price-row"><span>۲ تا پست مشترک</span><strong>880 تومان</strong></div>
+          <div class="ad-price-row"><span>۴ پست مشترک</span><strong>1,620 تومان</strong></div>
+          <div class="ad-price-row"><span>۶ تا پست مشترک</span><strong>2,300 تومان</strong></div>
+          <div class="ad-price-row"><span>۸ پست مشترک</span><strong>2,900 تومان</strong></div>
+        </div>
+        <p class="ad-special-note">به بالا و اگر بیشتر می‌خواهید پیام دهید</p>
+        <p>آدرس پیام دادن برای خرید هر کدام:</p>
+        <a href="https://t.me/Amir1instagram" target="_blank" rel="noopener">ادمین فعال</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="mediatorPage" class="page mediator-page">
+    <button class="back" type="button" data-mediator-back>→ بازگشت به صفحه اصلی</button>
+    <h1 class="mediator-title">واسطه پیج های بزرگ</h1>
+    <div class="mediator-intro">
+      <div class="mediator-big">راحتی</div>
+      <p>جهت تبلیغات پیجتون بدون دردسر و کاری بخوایید انجام بدهید ما به عنوان واسطه برای شما تبلیغ میگیرم.</p>
+    </div>
+         <div class="mediator-tier-tabs" role="group" aria-label="دسته‌بندی پیج‌ها">
+       <button type="button" class="mediator-tier-tab active" data-tier="million">ملیونی بزرگ</button>
+       <button type="button" class="mediator-tier-tab" data-tier="medium">متوسط</button>
+       <button type="button" class="mediator-tier-tab" data-tier="low">تقریباً کم</button>
+     </div>
+     <h2 class="mediator-list-title" id="mediatorTierHeading">پیج‌های ملیونی بزرگ</h2>
+     <div id="mediatorProfiles" class="mediator-profiles"></div>
+    <p class="mediator-footnote">آمار دنبال‌کننده‌ها تقریبی و بر اساس فهرست‌های عمومی است و باید پیش از تبلیغ مستقیماً تأیید شود. تعرفه و پذیرش تبلیغ برای هر پیج نیازمند استعلام است. عکس پروفایل‌ها از سرویس <a href="https://unavatar.io/" target="_blank" rel="noopener">Unavatar</a> دریافت می‌شود و ممکن است برای بعضی پیج‌ها بارگذاری نشود.</p>
+  </section>
+  <section id="mediatorProfileDetail" class="page mediator-page">
+    <button class="back" type="button" data-mediator-back-list>→ بازگشت به فهرست پیج‌ها</button>
+    <div id="mediatorProfileContent"></div>
+  </section>
+
+  <section id="myPurchasesPage" class="page">
+    <button class="back" id="backMyPurchases">→ بازگشت به صفحه اصلی</button>
+    <h1 class="smart-page-title">🛍️ خرید های شما</h1>
+    <div id="myPurchasesList" class="my-purchases-list" aria-live="polite"></div>
+    <div id="myPurchaseDetail" class="my-purchase-detail" hidden aria-live="polite"></div>
+  </section>
+
+  <section id="smartPaymentPage" class="page">
+    <button class="back" id="backSmartPayment">→ بازگشت به صفحه اصلی</button>
+    <h1 class="smart-page-title">پرداخت هوشمند</h1>
+    <p class="smart-warning">لطفا فقط در بابت خریدها و اشتراک‌ها پیام بدهید؛ در صورت داشتن سوال، به آیدی تلگرام زیر پیام بدهید.</p>
+    <a class="telegram-square" href="https://t.me/Amir1instagram" target="_blank" rel="noopener">ادمین فعال</a>
+    <button class="buy-subscriptions-square" id="openSmartPlans">خرید اشتراک ها</button>
+    <button class="buy-subscriptions-square" id="openSiteSlotsFromSmart" type="button">خریداری و مشاهده جایگاه</button>
+  </section>
+
+
+  <section id="adCheckoutPage" class="page">
+    <button class="back" id="backAdCheckout">→ بازگشت به تعرفه‌ها</button>
+    <h1 class="smart-page-title">💳 پرداخت تبلیغات</h1>
+    <div class="message" id="adSelectedPlan" style="text-align:center;font-weight:900"></div>
+    <p class="instruction">مبلغ را به شماره کارت زیر واریز کنید:</p>
+    <div class="payment-card-number">6037701214060631</div>
+    <button class="copy" id="copyAdCard">📋 کپی شماره کارت</button>
+
+    <div class="payment-proof-tools" data-payment-proof="ad">
+      <div class="payment-proof-actions">
+        <button type="button" class="payment-proof-button" data-proof-open="code">🧾 کد پیگیری پرداخت</button>
+        <button type="button" class="payment-proof-button" data-proof-open="image">🖼️ ارسال عکس</button>
+      </div>
+      <section class="payment-proof-panel" data-proof-panel="code" hidden>
+        <h2>🔎 کد پیگیری در رسیدتان یا در فیش واریزی هست.</h2>
+        <label class="payment-proof-label">کد پیگیری پرداخت</label>
+        <input type="text" class="payment-proof-input" data-proof-code-input inputmode="numeric" autocomplete="off" placeholder="کد پیگیری را وارد کنید">
+        <button type="button" class="payment-proof-confirm" data-proof-code-confirm>تأیید</button>
+        <p class="payment-proof-status" data-proof-code-status aria-live="polite"></p>
+      </section>
+      <section class="payment-proof-panel" data-proof-panel="image" hidden>
+        <h2>📸 اسکرین از پرداخت رو بفرستید.</h2>
+        <label class="payment-proof-label">انتخاب عکس از گالری یا فایل‌ها</label>
+        <input type="file" class="payment-proof-file" data-proof-file accept="image/*">
+        <img class="payment-proof-preview" data-proof-preview alt="پیش‌نمایش رسید انتخاب‌شده" hidden>
+        <button type="button" class="payment-proof-confirm" data-proof-image-confirm disabled>ثبت عکس</button>
+        <p class="payment-proof-status" data-proof-image-status aria-live="polite"></p>
+      </section>
+    </div>
+
+    <button class="paid-button" id="adPaidButton">پرداخت کردم</button>
+  </section>
+
+  <section id="smartPlansPage" class="page">
+    <button class="back" id="backSmartPlans">→ بازگشت</button>
+    <h1 class="smart-page-title">خرید اشتراک ها</h1>
+    <div class="smart-plans-grid" id="smartPlansGrid"></div>
+  </section>
+
+  <section id="smartCheckoutPage" class="page">
+    <button class="back" id="backSmartCheckout">→ بازگشت به اشتراک‌ها</button>
+    <h1 class="smart-page-title">برای خرید این اشتراک</h1>
+    <p class="instruction">مبلغ را به شماره کارت زیر واریز کنید</p>
+    <div class="message" id="smartSelectedPlan" style="text-align:center;font-weight:900"></div>
+    <div class="payment-card-number" id="smartCardNumber">6037701214060631</div>
+    <button class="copy" id="copySmartCard">کپی شماره کارت</button>
+
+    <div class="payment-proof-tools" data-payment-proof="smart">
+      <div class="payment-proof-actions">
+        <button type="button" class="payment-proof-button" data-proof-open="code">🧾 کد پیگیری پرداخت</button>
+        <button type="button" class="payment-proof-button" data-proof-open="image">🖼️ ارسال عکس</button>
+      </div>
+      <section class="payment-proof-panel" data-proof-panel="code" hidden>
+        <h2>🔎 کد پیگیری در رسیدتان یا در فیش واریزی هست.</h2>
+        <label class="payment-proof-label">کد پیگیری پرداخت</label>
+        <input type="text" class="payment-proof-input" data-proof-code-input inputmode="numeric" autocomplete="off" placeholder="کد پیگیری را وارد کنید">
+        <button type="button" class="payment-proof-confirm" data-proof-code-confirm>تأیید</button>
+        <p class="payment-proof-status" data-proof-code-status aria-live="polite"></p>
+      </section>
+      <section class="payment-proof-panel" data-proof-panel="image" hidden>
+        <h2>📸 اسکرین از پرداخت رو بفرستید.</h2>
+        <label class="payment-proof-label">انتخاب عکس از گالری یا فایل‌ها</label>
+        <input type="file" class="payment-proof-file" data-proof-file accept="image/*">
+        <img class="payment-proof-preview" data-proof-preview alt="پیش‌نمایش رسید انتخاب‌شده" hidden>
+        <button type="button" class="payment-proof-confirm" data-proof-image-confirm disabled>ثبت عکس</button>
+        <p class="payment-proof-status" data-proof-image-status aria-live="polite"></p>
+      </section>
+    </div>
+
+    <button class="paid-button" id="smartPaidButton">پرداخت کردم</button>
+  </section>
+
+  <section id="smartWaitPage" class="page">
+    <button class="back" id="backSmartWait">→ بازگشت</button>
+    <div class="wait-panel persistent-wait-panel">
+      <h2>درخواست پرداخت ثبت شد</h2>
+      <p>لطفا ۱۰ دقیقه تا بررسی پرداخت صبر کنید.</p>
+      <div class="wait-countdown" id="paymentCountdown">10:00</div>
+      <div class="payment-failed" id="paymentFailed">
+        پرداختی صورت نگرفته است.
+        <p>جهت مشکل یا ایراد، ارتباط مستقیم با ادمین</p>
+        <a class="telegram-square" href="https://t.me/Amir1instagram" target="_blank" rel="noopener">ادمین فعال</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="codePage" class="page">
+    <button class="back" id="codeBack">→ بازگشت به صفحه اصلی</button>
+    <h2 class="code-title">لطفا کد اشتراک ۱۳ رقمی خود را وارد کنید</h2>
+    <input class="code-input" id="codeInput" type="text" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="بزن روش کد رو بنویس" aria-label="کد اشتراک ۱۳ رقمی">
+    <button class="code-submit" id="checkCode">بررسی کد</button>
+    <p class="code-error" id="codeError" aria-live="polite"></p>
+  </section>
+
+  <section id="guide" class="page guide-page">
+    <button class="back" id="backGuide">→ بازگشت</button>
+    <div class="guide-content">
+      <div class="guide-promo-card" role="note" aria-label="معرفی اشتراک ابزارها و پکیج‌ها">
+        <svg class="guide-promo-badge" viewBox="0 0 100 100" role="img" aria-label="نشان تأیید آبی به سبک اینستاگرام" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#1688ff" d="M50 2 59 8 70 5 76 15 88 17 90 29 99 38 94 50 99 62 90 71 88 83 76 85 70 95 59 92 50 98 41 92 30 95 24 85 12 83 10 71 1 62 6 50 1 38 10 29 12 17 24 15 30 5 41 8Z"/>
+          <path d="m28 51 14 14 30-32" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>ما سیستم‌ها، هوش مصنوعی‌ها، پکیج‌ها و بقیه چیزهایی را که با قیمت بالا می‌فروشند خریداری می‌کنیم و حدود ۱۰۰ پکیج یا ابزار را با یک اشتراک کم‌قیمت در خدمت شما می‌گذاریم.</div>
+      </div>
+      <h2>⚡ واریز آنی ⚡</h2>
+      <h3>🚀 شما با نیم ساعت وقت گذاشتن، امکان کسب درآمد دارید؛ میزان درآمد به فعالیت، مهارت و شرایط هر فرد بستگی دارد.</h3>
+      <p>✨ این صفحه دنیایی از تکنولوژی و هوش مصنوعی است که حاصل چند سال زحمت، تلاش و کوشش است؛ با هدف معرفی روش‌های کسب درآمد با گوشی در خانه.</p>
+      <h3>🌟 قابلیت‌ها 🌟</h3>
+      <ul>
+        <li>🤝 همکاری با پیج‌های بزرگ</li>
+        <li>💵 کسب درآمد دلاری از طریق هوش مصنوعی سایت ما</li>
+        <li>📱 مدیریت و ادمینی ۲۶۷ پیج اینستاگرام ما</li>
+        <li>📨 ارسال متن مشخص‌شده به ۱۰ پیج مشخص‌شده و دریافت دستمزد طبق شرایط اعلام‌شده</li>
+        <li>🖼️ ساخت تصویر؛ امکان بررسی و خرید آثار منتخب توسط سایت</li>
+        <li>🧠 ساخت پرامپت‌های مفید و قابل ارائه برای تولید محتوای هوش مصنوعی</li>
+        <li>📢 مشاهده تبلیغات و دریافت پاداش طبق تعرفه و شرایط</li>
+        <li>🎮 انجام بازی‌ها و دریافت پاداش در صورت واجد شرایط بودن</li>
+      </ul>
+      <p><strong>🎁 و هزاران کار دیگر...</strong></p>
+      
+    </div>
+  </section>
+
+<section id="detail" class="page">
+    <button class="back" id="back">→ بازگشت به اشتراک‌ها</button>
+    <h2 class="detailhead">درخواست خرید اشتراک</h2>
+    <p class="instruction">برای خرید این اشتراک وارد پیج اینستاگرام زیر شوید و متن آماده را برای ما بفرستید:</p>
+    <div class="message" id="message"></div>
+    <button class="copy" id="copy">کپی متن درخواست</button>
+    <a class="contact" href="https://t.me/Amir1instagram" target="_blank" rel="noopener">ادمین فعال</a>
+    <p class="note">با زدن روی آدرس، مستقیم وارد صفحه اینستاگرام می‌شوی.</p>
+    <div class="detail-payment">
+      <p class="instruction">💳 یا برای پرداخت مستقیم، مبلغ را به شماره کارت زیر واریز کنید:</p>
+      <div class="payment-card-number">6037701214060631</div>
+      <button class="copy" id="copyDetailCard">📋 کپی شماره کارت</button>
+
+    <div class="payment-proof-tools" data-payment-proof="detail">
+      <div class="payment-proof-actions">
+        <button type="button" class="payment-proof-button" data-proof-open="code">🧾 کد پیگیری پرداخت</button>
+        <button type="button" class="payment-proof-button" data-proof-open="image">🖼️ ارسال عکس</button>
+      </div>
+      <section class="payment-proof-panel" data-proof-panel="code" hidden>
+        <h2>🔎 کد پیگیری در رسیدتان یا در فیش واریزی هست.</h2>
+        <label class="payment-proof-label">کد پیگیری پرداخت</label>
+        <input type="text" class="payment-proof-input" data-proof-code-input inputmode="numeric" autocomplete="off" placeholder="کد پیگیری را وارد کنید">
+        <button type="button" class="payment-proof-confirm" data-proof-code-confirm>تأیید</button>
+        <p class="payment-proof-status" data-proof-code-status aria-live="polite"></p>
+      </section>
+      <section class="payment-proof-panel" data-proof-panel="image" hidden>
+        <h2>📸 اسکرین از پرداخت رو بفرستید.</h2>
+        <label class="payment-proof-label">انتخاب عکس از گالری یا فایل‌ها</label>
+        <input type="file" class="payment-proof-file" data-proof-file accept="image/*">
+        <img class="payment-proof-preview" data-proof-preview alt="پیش‌نمایش رسید انتخاب‌شده" hidden>
+        <button type="button" class="payment-proof-confirm" data-proof-image-confirm disabled>ثبت عکس</button>
+        <p class="payment-proof-status" data-proof-image-status aria-live="polite"></p>
+      </section>
+    </div>
+
+      <button class="paid-button" id="detailPaidButton">پرداخت کردم</button>
+    </div>
+    <div class="footer"><a href="https://t.me/Amir1instagram" target="_blank" rel="noopener">ادمین فعال</a></div>
+  </section>
+</main>
+<div class="welcome-overlay hidden" id="welcomeOverlay">
+  <div class="welcome-box name-entry-box">
+    <div class="welcome-avatar">👤</div>
+    <h2>خوش آمدی!</h2>
+    <p>برای ورود، نام خود را وارد کنید</p>
+    <input id="firstVisitName" class="first-visit-name" type="text" maxlength="32" autocomplete="name" placeholder="نام شما">
+    <p id="nameEntryError" class="name-entry-error" role="alert"></p>
+    <button class="welcome-close" id="closeWelcome">تأیید نام و ورود</button>
+  </div>
+</div>
+<div class="screen-flash" id="screenFlash"></div>\n<div class="toast" id="toast">متن کپی شد ✓</div>
+<script>
+const plans = [
+  {name:"اشتراک 7 روزه", period:"7 روزه", price:"299 تومان"},
+  {name:"اشتراک 15 روزه", period:"15 روزه", price:"499 تومان"},
+  {name:"اشتراک 30 روزه", period:"30 روزه", price:"999 تومان"},
+  {name:"اشتراک 6 ماهه", period:"6ماه", price:"2,480 تومان", verified:true},
+  {name:"اشتراک 1 ساله", period:"1سال", price:"4,999 تومان", verified:true},
+  {name:"اشتراک نامحدود", period:"نامحدود", price:"8,600 تومان", verified:true}
+];
+const plansEl=document.getElementById('plans');
+document.getElementById('openPlans').addEventListener('click',()=>{
+  const panel=document.getElementById('plansPanel');
+  panel.classList.toggle('open');
+  if(panel.classList.contains('open')) panel.scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('mainEntry').addEventListener('click',()=>{
+  const button=document.getElementById('mainEntry');
+  const message=document.getElementById('fallingMessage');
+  button.classList.add('activated');
+  const flash=document.getElementById('screenFlash');
+  flash.classList.remove('play');
+  void flash.offsetWidth;
+  flash.classList.add('play');
+  message.classList.remove('show');
+  void message.offsetWidth;
+  message.classList.add('show');
+});
+plans.forEach((p)=>{
+  const b=document.createElement('button');
+  b.className='plan';
+  b.innerHTML=`<span><span class="planname">${p.name} ${p.verified?'<span class="verified">✓</span>':''}</span><br><span class="price">${p.price}</span></span><span class="promo">🔥 36٪ تخفیف</span><span class="arrow">‹</span>`;
+  b.addEventListener('click',()=>showDetail(p));
+  plansEl.appendChild(b);
+});
+const home=document.getElementById('home'), detail=document.getElementById('detail'), codePage=document.getElementById('codePage');
+let currentText='';
+function showDetail(p){
+  currentText=`درود من اشتراک ${p.period} سایت Auto Jngnde Official رو میخام لطفا اطلاعات و شماره کارت بدید`;
+  document.getElementById('message').textContent=currentText;
+  home.classList.remove('active'); detail.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('back').addEventListener('click',()=>{
+  detail.classList.remove('active');home.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('openCode').addEventListener('click',()=>{
+  home.classList.remove('active');codePage.classList.add('active');
+  document.getElementById('codeError').textContent='';
+  document.getElementById('codeInput').value='';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('codeBack').addEventListener('click',()=>{
+  codePage.classList.remove('active');home.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('checkCode').addEventListener('click',()=>{
+  document.getElementById('codeError').textContent='کد اشتباه است';
+});
+document.getElementById('codeInput').addEventListener('input',(e)=>{
+  e.target.value=e.target.value.replace(/[^0-9۰-۹]/g,'').slice(0,13);
+  document.getElementById('codeError').textContent='';
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(currentText);
+    showToast('متن کپی شد ✓');
+  }catch(e){
+    const t=document.createElement('textarea');t.value=currentText;document.body.appendChild(t);t.select();
+    try{document.execCommand('copy');showToast('متن کپی شد ✓')}catch(_){showToast('امکان کپی خودکار نیست؛ متن را انتخاب کن')}
+    t.remove();
+  }
+});
+function showToast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+
+function openSimplePage(pageId){
+  home.classList.remove('active');
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function returnHome(pageId){
+  document.getElementById(pageId).classList.remove('active');
+  home.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('openSiteAds').addEventListener('click',()=>openSimplePage('siteAdsPage'));
+document.getElementById('backSiteAds').addEventListener('click',()=>returnHome('siteAdsPage'));
+
+const guidePage=document.getElementById('guide');
+document.getElementById('openGuide').addEventListener('click',()=>{
+  home.classList.remove('active');
+  guidePage.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('backGuide').addEventListener('click',()=>{
+  guidePage.classList.remove('active');
+  home.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+function updateWelcomeTime(){
+  const now=new Date();
+  const date=now.toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'});
+  const time=now.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const welcomeTime=document.getElementById('welcomeTime');
+  if(welcomeTime) welcomeTime.textContent=date+' • '+time;
+}
+// Ask for a name only once in this browser; keep it visible on every later visit.
+const savedVisitorNameKey='autoJngndeVisitorName_v3'; // کلید تازه برای نمایش درخواست نام به همه کاربران، حتی مدیر سایت
+const welcomeOverlay=document.getElementById('welcomeOverlay');
+const firstVisitNameInput=document.getElementById('firstVisitName');
+const nameEntryError=document.getElementById('nameEntryError');
+const userProfile=document.getElementById('userProfile');
+const userProfileName=document.getElementById('userProfileName');
+// در شروع صفحه، پنجره نام را صریحاً روی صفحه قرار بده.
+welcomeOverlay.classList.remove('hidden');
+function showSavedVisitorName(name){
+  userProfileName.textContent=name;
+  userProfile.classList.add('has-name');
+  userProfile.setAttribute('aria-label','نام کاربر: '+name);
+}
+let savedVisitorName='';
+try{savedVisitorName=(localStorage.getItem(savedVisitorNameKey)||'').trim();}catch(e){}
+if(savedVisitorName){
+  showSavedVisitorName(savedVisitorName);
+  welcomeOverlay.classList.add('hidden');
+}else{
+  updateWelcomeTime();
+  welcomeOverlay.classList.remove('hidden');
+  setTimeout(()=>firstVisitNameInput.focus(),100);
+}
+document.getElementById('closeWelcome').addEventListener('click',()=>{
+  const name=firstVisitNameInput.value.trim();
+  if(!name){nameEntryError.textContent='لطفاً ابتدا نام خود را وارد کنید.';firstVisitNameInput.focus();return;}
+  if(name.length>32){nameEntryError.textContent='نام نباید بیشتر از ۳۲ نویسه باشد.';return;}
+  try{localStorage.setItem(savedVisitorNameKey,name);}catch(e){nameEntryError.textContent='ذخیره نام در این مرورگر ممکن نشد.';return;}
+  showSavedVisitorName(name);
+  welcomeOverlay.classList.add('hidden');
+});
+firstVisitNameInput.addEventListener('keydown',event=>{
+  if(event.key==='Enter')document.getElementById('closeWelcome').click();
+});
+
+
+// Admin stats: values are editable from the hidden admin access and saved in this browser.
+
+
+// Tiny ocean-blue stars moving in perspective; lightweight and decorative only.
+(()=>{
+  const canvas=document.getElementById('starfield');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  if(!ctx) return;
+  const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w=0,h=0,dpr=1,stars=[],lastFrame=0;
+  const count=reduceMotion?24:36;
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+    stars=Array.from({length:count},()=>({x:(Math.random()-.5)*w,y:(Math.random()-.5)*h,z:Math.random()*w*.9+20,p:Math.random()}));
+  }
+  function draw(now){
+    if(document.hidden)return;
+    if(now-lastFrame<32){requestAnimationFrame(draw);return;}lastFrame=now;
+    ctx.clearRect(0,0,w,h);
+    const cx=w/2,cy=h/2;
+    for(const star of stars){
+      if(!reduceMotion) star.z-=.22+star.p*.42;
+      if(star.z<2){star.x=(Math.random()-.5)*w;star.y=(Math.random()-.5)*h;star.z=w*.85+20;}
+      const k=260/star.z, x=cx+star.x*k, y=cy+star.y*k;
+      if(x<0||x>w||y<0||y>h) continue;
+      const r=Math.max(.35,Math.min(1.35,(1-star.z/(w*.95))*1.4));
+      const alpha=.22+star.p*.48;
+      ctx.beginPath();ctx.fillStyle=`rgba(0, ${145+Math.round(star.p*75)}, ${175+Math.round(star.p*65)}, ${alpha})`;
+      ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+      if(!reduceMotion&&star.z<95){ctx.beginPath();ctx.strokeStyle=`rgba(35,190,210,${alpha*.25})`;ctx.lineWidth=.55;ctx.moveTo(x,y);ctx.lineTo(x-(star.x*k-cx)*.018,y-(star.y*k-cy)*.018);ctx.stroke();}
+    }
+    if(!reduceMotion) requestAnimationFrame(draw);
+  }
+  resize();requestAnimationFrame(draw);window.addEventListener('resize',resize,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastFrame=0;requestAnimationFrame(draw);}});
+})();
+
+
+// Smart payment pages and plan selection (navigation fix).
+(function () {
+  const pageIds = ["home", "myPurchasesPage", "smartPaymentPage", "smartPlansPage", "smartCheckoutPage", "smartWaitPage", "adCheckoutPage", "detail", "mediatorPage", "mediatorProfileDetail", "siteAdsPage", "siteSlotsPage", "siteSlotOptionsPage", "siteSlotCheckoutPage"];
+  const planNames = [
+    {name:"اشتراک 7 روزه", price:"299 تومان"},
+    {name:"اشتراک ۱۵ روزه", price:"499 تومان"},
+    {name:"اشتراک 30 روزه", price:"999 تومان"},
+    {name:"اشتراک 6 ماهه", price:"2,480 تومان"},
+    {name:"اشتراک 1 ساله", price:"4,999 تومان"},
+    {name:"اشتراک نا محدود", price:"8,600 تومان"}
+  ];
+  let paymentTimer = null;
+  const PAYMENT_KEY = "autoJngndePaymentDeadline_v2";
+  const PURCHASES_KEY = "autoJngndePurchases_v1";
+  let selectedFlow = "smart";
+
+  function readPurchases() {
+    try { const value = JSON.parse(localStorage.getItem(PURCHASES_KEY) || "[]"); return Array.isArray(value) ? value : []; }
+    catch(e) { return []; }
+  }
+  function purchaseTitle(flow) {
+    const id = flow === "siteSlot" ? "siteSlotCheckoutTitle" : (flow === "ad" ? "adSelectedPlan" : (flow === "detail" ? "message" : "smartSelectedPlan"));
+    const el = document.getElementById(id);
+    const title = el && el.textContent.trim();
+    return title || (flow === "siteSlot" ? "خرید جایگاه تبلیغاتی" : (flow === "ad" ? "خرید تبلیغات اینستاگرام" : "خرید اشتراک"));
+  }
+  function formatRemaining(deadline) {
+    const seconds = Math.max(0, Math.ceil((Number(deadline) - Date.now()) / 1000));
+    return String(Math.floor(seconds / 60)).padStart(2,"0") + ":" + String(seconds % 60).padStart(2,"0");
+  }
+  function formatSlotRemaining(deadline) {
+    const seconds = Math.max(0, Math.ceil((Number(deadline) - Date.now()) / 1000));
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+    return String(hours).padStart(2,"0") + ":" + String(minutes).padStart(2,"0") + ":" + String(secs).padStart(2,"0");
+  }
+  function renderPurchases() {
+    const list = document.getElementById("myPurchasesList");
+    if (!list) return;
+    const purchases = readPurchases().sort(function(a,b){ return Number(b.createdAt||0)-Number(a.createdAt||0); });
+    list.replaceChildren();
+    if (!purchases.length) {
+      const empty = document.createElement("div"); empty.className = "my-purchases-empty"; empty.textContent = "خریدی ندارید"; list.appendChild(empty); return;
+    }
+    purchases.forEach(function(item) {
+      const card = document.createElement("button"); card.type = "button"; card.className = "my-purchase-item";
+      const title = document.createElement("strong"); title.textContent = item.title || "خرید";
+      const label = document.createElement("span"); label.textContent = item.flow === "siteSlot" ? "زمان باقی‌مانده جایگاه: " : "زمان مانده تایمر: ";
+      const time = document.createElement("b"); time.className = "my-purchase-time"; time.dataset.deadline = String(item.deadline || 0); time.dataset.flow = item.flow || ""; time.textContent = item.flow === "siteSlot" ? formatSlotRemaining(item.deadline || 0) : formatRemaining(item.deadline || 0);
+      label.appendChild(time); card.appendChild(title); card.appendChild(label);
+      card.addEventListener("click", function(){ showPurchaseDetail(item); });
+      list.appendChild(card);
+    });
+  }
+  function showPurchaseDetail(item) {
+    const list = document.getElementById("myPurchasesList");
+    const detail = document.getElementById("myPurchaseDetail");
+    if (!detail || !list) return;
+    list.hidden = true;
+    detail.hidden = false;
+    detail.dataset.deadline = String(item.deadline || 0);
+    detail.dataset.flow = item.flow || "";
+    detail.replaceChildren();
+    const heading = document.createElement("h2"); heading.textContent = item.title || "خرید";
+    const status = document.createElement("div"); status.className = "purchase-detail-status";
+    const back = document.createElement("button"); back.type = "button"; back.className = "purchase-detail-back"; back.textContent = "بازگشت به خرید های شما";
+    back.addEventListener("click", function(){ detail.hidden = true; list.hidden = false; });
+    detail.appendChild(heading); detail.appendChild(status); detail.appendChild(back);
+    updatePurchaseDetail();
+  }
+  function updatePurchaseDetail() {
+    const detail = document.getElementById("myPurchaseDetail");
+    if (!detail || detail.hidden) return;
+    const status = detail.querySelector(".purchase-detail-status");
+    if (!status) return;
+    const deadline = Number(detail.dataset.deadline || 0);
+    const remaining = deadline - Date.now();
+    status.replaceChildren();
+    if (remaining > 0) {
+      const message = document.createElement("div"); message.className = "purchase-review-time";
+      message.textContent = detail.dataset.flow === "siteSlot" ? "جایگاه تبلیغاتی شما فعال است\nزمان باقی‌مانده: " + formatSlotRemaining(deadline) : "۱۰ دقیقه تا بررسی خرید شما\nزمان باقی‌مانده: " + formatRemaining(deadline);
+      status.appendChild(message);
+    } else {
+      const expired = document.createElement("div"); expired.className = "purchase-expired";
+      expired.textContent = detail.dataset.flow === "siteSlot" ? "مدت جایگاه تبلیغاتی به پایان رسید" : "خریداری نکردید";
+      status.appendChild(expired);
+    }
+  }
+  function updatePurchaseTimers() {
+    document.querySelectorAll(".my-purchase-time").forEach(function(el){ el.textContent = el.dataset.flow === "siteSlot" ? formatSlotRemaining(el.dataset.deadline) : formatRemaining(el.dataset.deadline); });
+    updatePurchaseDetail();
+  }
+
+  function activatePage(id) {
+    pageIds.forEach(function (pageId) {
+      const page = document.getElementById(pageId);
+      if (page) page.classList.toggle("active", pageId === id);
+    });
+    window.scrollTo(0, 0);
+  }
+  function beginPersistentWait(flow) {
+    selectedFlow = flow || "smart";
+    let deadline = 0;
+    try { deadline = Number(localStorage.getItem(PAYMENT_KEY + "_" + selectedFlow)) || 0; } catch(e) {}
+    if (!deadline || deadline <= Date.now()) {
+      deadline = Date.now() + 10 * 60 * 1000;
+      try { localStorage.setItem(PAYMENT_KEY + "_" + selectedFlow, String(deadline)); } catch(e) {}
+    }
+    try {
+      const purchases = readPurchases();
+      const recordId = selectedFlow + "_" + deadline;
+      const existing = purchases.findIndex(function(item){ return item.id === recordId; });
+      const record = {id:recordId, flow:selectedFlow, title:purchaseTitle(selectedFlow), deadline:deadline, createdAt:Date.now()};
+      if (existing >= 0) purchases[existing] = record; else purchases.push(record);
+      localStorage.setItem(PURCHASES_KEY, JSON.stringify(purchases));
+    } catch(e) {}
+    // After a successful proof check, show the countdown inside "خرید های شما".
+    if (paymentTimer) clearInterval(paymentTimer);
+    renderPurchases();
+    activatePage("myPurchasesPage");
+    updatePurchaseTimers();
+  }
+  function copyCard(card) {
+    const value = String(card || "6037701214060631").replace(/\s+/g, "");
+    function fallbackCopy() {
+      const field = document.createElement("textarea"); field.value = value; field.setAttribute("readonly", "");
+      field.style.position = "fixed"; field.style.opacity = "0"; document.body.appendChild(field); field.select();
+      let copied = false; try { copied = document.execCommand("copy"); } catch(e) {}
+      field.remove();
+      if(typeof showToast === "function") showToast(copied ? "شماره کارت کپی شد ✓" : "شماره کارت: " + value);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(function(){ if(typeof showToast==="function") showToast("شماره کارت کپی شد ✓"); }).catch(fallbackCopy);
+    } else fallbackCopy();
+  }
+
+  const openMyPurchases = document.getElementById("openMyPurchases");
+  if (openMyPurchases) openMyPurchases.addEventListener("click", function(){ const detail=document.getElementById("myPurchaseDetail"), list=document.getElementById("myPurchasesList"); if(detail)detail.hidden=true; if(list)list.hidden=false; renderPurchases(); activatePage("myPurchasesPage"); updatePurchaseTimers(); });
+  const backMyPurchases = document.getElementById("backMyPurchases");
+  if (backMyPurchases) backMyPurchases.addEventListener("click", function(){ activatePage("home"); });
+  setInterval(updatePurchaseTimers, 1000);
+
+  const openPayment = document.getElementById("openSmartPayment");
+  if (openPayment) openPayment.addEventListener("click", function () { activatePage("smartPaymentPage"); });
+  const backPayment = document.getElementById("backSmartPayment");
+  if (backPayment) backPayment.addEventListener("click", function () { activatePage("home"); });
+  const openPlans = document.getElementById("openSmartPlans");
+  if (openPlans) openPlans.addEventListener("click", function () { activatePage("smartPlansPage"); });
+  const backPlans = document.getElementById("backSmartPlans");
+  if (backPlans) backPlans.addEventListener("click", function () { activatePage("smartPaymentPage"); });
+  const backCheckout = document.getElementById("backSmartCheckout");
+  if (backCheckout) backCheckout.addEventListener("click", function () { activatePage("smartPlansPage"); });
+  const backWait = document.getElementById("backSmartWait");
+  if (backWait) backWait.addEventListener("click", function () {
+    const flow = selectedFlow;
+    activatePage(flow === "ad" ? "adCheckoutPage" : (flow === "detail" ? "detail" : "smartCheckoutPage"));
+  });
+
+  const grid = document.getElementById("smartPlansGrid");
+  if (grid) {
+    planNames.forEach(function (plan) {
+      const button = document.createElement("button");
+      button.type = "button"; button.className = "smart-plan-square";
+      button.textContent = "✨ " + plan.name + " — " + plan.price;
+      button.addEventListener("click", function () {
+        try { localStorage.removeItem(PAYMENT_KEY + "_smart"); } catch(e) {}
+        document.getElementById("smartSelectedPlan").textContent = plan.name + " — " + plan.price;
+        activatePage("smartCheckoutPage");
+      });
+      grid.appendChild(button);
+    });
+  }
+  const copySmart = document.getElementById("copySmartCard");
+  if (copySmart) copySmart.addEventListener("click", function(){copyCard();});
+
+  // Payment proof persistence. This is device-local until a real server API is configured.
+  const PROOF_CODE_PREFIX = "autoJngndePaymentProofCode_v1_";
+  const PROOF_DB_NAME = "autoJngndePaymentProofDB";
+  const PROOF_STORE = "receipts";
+  const proofSelections = Object.create(null);
+  function proofDb() {
+    return new Promise(function(resolve,reject){
+      if(!window.indexedDB){reject(new Error("ذخیره‌سازی عکس در این مرورگر پشتیبانی نمی‌شود."));return;}
+      const request=indexedDB.open(PROOF_DB_NAME,1);
+      request.onupgradeneeded=function(){const db=request.result;if(!db.objectStoreNames.contains(PROOF_STORE))db.createObjectStore(PROOF_STORE);};
+      request.onsuccess=function(){resolve(request.result);};
+      request.onerror=function(){reject(request.error||new Error("خطا در باز کردن فضای ذخیره عکس."));};
+    });
+  }
+  function proofImageGetFromDb(dbName,flow){
+    return new Promise(function(resolve,reject){
+      const request=indexedDB.open(dbName);
+      request.onerror=function(){resolve(null);};
+      request.onsuccess=function(){
+        const db=request.result;
+        if(!db.objectStoreNames.contains(PROOF_STORE)){db.close();resolve(null);return;}
+        try{
+          const tx=db.transaction(PROOF_STORE,"readonly"),req=tx.objectStore(PROOF_STORE).get(flow);
+          req.onsuccess=function(){const value=req.result||null;db.close();resolve(value);};
+          req.onerror=function(){db.close();resolve(null);};
+        }catch(e){db.close();resolve(null);}
+      };
+    });
+  }
+  function proofImageGet(flow){
+    return proofImageGetFromDb(PROOF_DB_NAME,flow).then(function(blob){
+      if(blob)return blob;
+      // Compatibility with receipts saved by the earlier site build.
+      return proofImageGetFromDb("autoJngndePaymentDB",flow);
+    });
+  }
+  function proofImageSet(flow,blob){
+    return proofDb().then(function(db){return new Promise(function(resolve,reject){
+      const tx=db.transaction(PROOF_STORE,"readwrite");tx.objectStore(PROOF_STORE).put(blob,flow);
+      tx.oncomplete=function(){resolve(true);};tx.onerror=function(){reject(tx.error||new Error("ذخیره عکس انجام نشد."));};
+    });});
+  }
+  function setupPaymentProof(){
+    document.querySelectorAll(".payment-proof-tools").forEach(function(root){
+      const flow=root.getAttribute("data-payment-proof");
+      const codeInput=root.querySelector("[data-proof-code-input]");
+      const codeStatus=root.querySelector("[data-proof-code-status]");
+      const imageStatus=root.querySelector("[data-proof-image-status]");
+      const fileInput=root.querySelector("[data-proof-file]");
+      const preview=root.querySelector("[data-proof-preview]");
+      const imageConfirm=root.querySelector("[data-proof-image-confirm]");
+      let selectedBlob=null, previewUrl=null;
+      proofSelections[flow] = function(){ return selectedBlob; };
+      try{codeInput.value=localStorage.getItem(PROOF_CODE_PREFIX+flow)||"";}catch(e){}
+      root.querySelectorAll("[data-proof-open]").forEach(function(button){
+        button.addEventListener("click",function(){
+          const panel=root.querySelector('[data-proof-panel="'+button.getAttribute("data-proof-open")+'"]');
+          root.querySelectorAll("[data-proof-panel]").forEach(function(p){p.hidden=p!==panel;});
+          if(panel && button.getAttribute("data-proof-open")==="image") restorePreview();
+        });
+      });
+      function restorePreview(){
+        proofImageGet(flow).then(function(blob){
+          if(!blob)return;
+          if(previewUrl)URL.revokeObjectURL(previewUrl);
+          previewUrl=URL.createObjectURL(blob);preview.src=previewUrl;preview.hidden=false;
+          imageConfirm.disabled=false;
+          imageStatus.textContent="عکس رسید قبلی در این دستگاه ذخیره است.";
+        }).catch(function(){imageStatus.textContent="امکان بازیابی عکس ذخیره‌شده وجود ندارد.";});
+      }
+      codeInput.addEventListener("input",function(){
+        const code=codeInput.value.trim();
+        if(code){try{localStorage.setItem(PROOF_CODE_PREFIX+flow,code);}catch(e){}}
+      });
+      root.querySelector("[data-proof-code-confirm]").addEventListener("click",function(){
+        const code=codeInput.value.trim();
+        if(!code){codeStatus.textContent="لطفاً کد پیگیری را وارد کنید.";return;}
+        try{localStorage.setItem(PROOF_CODE_PREFIX+flow,code);codeStatus.textContent="✅ اینجا ثبت شد. عکس را در گزینه قبلی هم بفرستید و بعد گزینه «پرداخت کردم» را بزنید.";}
+        catch(e){codeStatus.textContent="ذخیره کد در این دستگاه ممکن نشد. فضای ذخیره‌سازی مرورگر را بررسی کنید.";}
+      });
+      fileInput.addEventListener("change",function(){
+        const file=fileInput.files&&fileInput.files[0];selectedBlob=null;imageConfirm.disabled=true;
+        if(!file){preview.hidden=true;return;}
+        if(!file.type || !file.type.startsWith("image/")){imageStatus.textContent="لطفاً یک فایل تصویری انتخاب کنید.";fileInput.value="";return;}
+        if(file.size>8*1024*1024){imageStatus.textContent="حجم عکس باید کمتر از ۸ مگابایت باشد.";fileInput.value="";return;}
+        selectedBlob=file;
+        if(previewUrl)URL.revokeObjectURL(previewUrl);
+        previewUrl=URL.createObjectURL(file);preview.src=previewUrl;preview.hidden=false;
+        imageConfirm.disabled=false;imageStatus.textContent="پیش‌نمایش آماده است؛ برای نگهداری روی این دستگاه «ثبت عکس» را بزنید.";
+      });
+      imageConfirm.addEventListener("click",function(){
+        if(!selectedBlob){imageStatus.textContent="ابتدا عکس رسید را انتخاب کنید.";return;}
+        imageConfirm.disabled=true;
+        proofImageSet(flow,selectedBlob).then(function(){
+          imageStatus.textContent="✅ اینجا ثبت شد. لطفاً در قسمت «کد پیگیری پرداخت» کد پیگیری را ارسال کنید و بعد روی «پرداخت کردم» بزنید.";
+          selectedBlob=null;
+        }).catch(function(err){
+          imageStatus.textContent=(err&&err.message)||"ذخیره عکس انجام نشد.";
+          imageConfirm.disabled=false;
+        });
+      });
+      restorePreview();
+    });
+  }
+  setupPaymentProof();
+  function checkPaymentProof(flow){
+    // Read the visible field as well as saved data, so tapping the payment button
+    // does not fail merely because the separate code-confirm button was missed.
+    let code="";
+    const proofRoot=document.querySelector('.payment-proof-tools[data-payment-proof="'+flow+'"]');
+    const visibleCode=proofRoot&&proofRoot.querySelector("[data-proof-code-input]");
+    try{code=(visibleCode&&visibleCode.value.trim())||localStorage.getItem(PROOF_CODE_PREFIX+flow)||"";}catch(e){}
+    if(!code.trim()){
+      if(typeof showToast==="function")showToast("لطفاً کد پیگیری پرداخت را وارد کنید.");
+      if(visibleCode) visibleCode.focus();
+      return Promise.resolve(false);
+    }
+    try{localStorage.setItem(PROOF_CODE_PREFIX+flow,code.trim());}catch(e){}
+    const selected=proofSelections[flow]&&proofSelections[flow]();
+    const ensureImage=selected?proofImageSet(flow,selected).then(function(){return selected;}):proofImageGet(flow);
+    return ensureImage.then(function(blob){
+      if(!blob){
+        if(typeof showToast==="function")showToast("لطفاً عکس رسید را انتخاب و با دکمه «ثبت عکس» ذخیره کنید.");
+        const imageButton=proofRoot&&proofRoot.querySelector('[data-proof-open="image"]');
+        if(imageButton) imageButton.click();
+        return false;
+      }
+      return true;
+    }).catch(function(){if(typeof showToast==="function")showToast("ثبت عکس انجام نشد؛ لطفاً دوباره عکس رسید را انتخاب کنید.");return false;});
+  }
+
+  const smartPaid = document.getElementById("smartPaidButton");
+  if (smartPaid) smartPaid.addEventListener("click", function(){checkPaymentProof("smart").then(function(ok){if(ok)beginPersistentWait("smart");});});
+
+  const openSiteSlots = document.getElementById("openSiteSlots");
+  if (openSiteSlots) openSiteSlots.addEventListener("click", function(){activatePage("siteSlotsPage");});
+  const openSiteSlotsFromSmart = document.getElementById("openSiteSlotsFromSmart");
+  if (openSiteSlotsFromSmart) openSiteSlotsFromSmart.addEventListener("click", function(){activatePage("siteSlotsPage");});
+  const backSiteSlots = document.getElementById("backSiteSlots");
+  if (backSiteSlots) backSiteSlots.addEventListener("click", function(){activatePage("siteAdsPage");});
+  const backSiteSlotOptions = document.getElementById("backSiteSlotOptions");
+  if (backSiteSlotOptions) backSiteSlotOptions.addEventListener("click", function(){activatePage("siteSlotsPage");});
+  document.querySelectorAll("#siteSlotGrid [data-slot]").forEach(function(card){
+    card.addEventListener("click", function(){
+      const title = card.getAttribute("data-slot") + " — " + card.querySelector("b").textContent;
+      document.getElementById("siteSlotSelected").textContent = title;
+      document.getElementById("siteSlotCheckoutTitle").textContent = title;
+      activatePage("siteSlotOptionsPage");
+    });
+  });
+  const siteSlotSmartBuy = document.getElementById("siteSlotSmartBuy");
+  if (siteSlotSmartBuy) siteSlotSmartBuy.addEventListener("click", function(){
+    try { localStorage.removeItem(PAYMENT_KEY + "_siteSlot"); } catch(e) {}
+    activatePage("siteSlotCheckoutPage");
+  });
+  const backSiteSlotCheckout = document.getElementById("backSiteSlotCheckout");
+  if (backSiteSlotCheckout) backSiteSlotCheckout.addEventListener("click", function(){activatePage("siteSlotOptionsPage");});
+  const copySiteSlotCard = document.getElementById("copySiteSlotCard");
+  if (copySiteSlotCard) copySiteSlotCard.addEventListener("click", function(){copyCard();});
+  const siteSlotPaidButton = document.getElementById("siteSlotPaidButton");
+  if (siteSlotPaidButton) siteSlotPaidButton.addEventListener("click", function(){
+    // Evidence is optional for this flow: never block the purchase timer if
+    // the visitor cannot attach a receipt or enter a tracking code.
+    const deadline = Date.now() + 10 * 60 * 1000;
+    const title = document.getElementById("siteSlotCheckoutTitle").textContent.trim();
+    const createdAt = Date.now();
+    try {
+      const purchases = readPurchases();
+      const record = {id:"siteSlot_" + createdAt,flow:"siteSlot",title:title,deadline:deadline,createdAt:createdAt};
+      purchases.push(record);
+      localStorage.setItem(PURCHASES_KEY,JSON.stringify(purchases));
+    } catch(e) {
+      if(typeof showToast==="function") showToast("ذخیره خرید در این مرورگر ممکن نشد.");
+      return;
+    }
+    renderPurchases();
+    activatePage("myPurchasesPage");
+    updatePurchaseTimers();
+  });
+
+  const openAd = document.getElementById("openInstagramAdPurchase");
+  if (openAd) openAd.addEventListener("click", function(){activatePage("instagramAdPurchasePage");});
+  const backAd = document.getElementById("backInstagramAdPurchase");
+  if (backAd) backAd.addEventListener("click", function(){activatePage("smartPaymentPage");});
+  document.querySelectorAll("#instagramAdPriceList .ad-price-row, #instagramAdPurchasePage .ad-special .ad-price-row").forEach(function(button){
+    button.addEventListener("click", function(){
+      try { localStorage.removeItem(PAYMENT_KEY + "_ad"); } catch(e) {}
+      document.getElementById("adSelectedPlan").textContent = button.dataset.adName + " — " + Number(button.dataset.adPrice).toLocaleString("en-US") + " تومان";
+      activatePage("adCheckoutPage");
+    });
+  });
+  const backAdCheckout = document.getElementById("backAdCheckout");
+  if(backAdCheckout) backAdCheckout.addEventListener("click", function(){activatePage("instagramAdPurchasePage");});
+  const copyAd = document.getElementById("copyAdCard");
+  if(copyAd) copyAd.addEventListener("click", function(){copyCard();});
+  const adPaid = document.getElementById("adPaidButton");
+  if(adPaid) adPaid.addEventListener("click", function(){checkPaymentProof("ad").then(function(ok){if(ok)beginPersistentWait("ad");});});
+  const copyDetail = document.getElementById("copyDetailCard");
+  if(copyDetail) copyDetail.addEventListener("click", function(){copyCard();});
+  const detailPaid = document.getElementById("detailPaidButton");
+  if(detailPaid) detailPaid.addEventListener("click", function(){checkPaymentProof("detail").then(function(ok){if(ok)beginPersistentWait("detail");});});
+  // Always open the website on its home page. The waiting timer starts only
+  // after the customer explicitly presses the relevant "پرداخت کردم" button.
+  activatePage("home");
+})();
+
+</script>
+
+<script>
+/* Standalone theme control: still works if an unrelated page script encounters an error. */
+(function () {
+  var button = document.getElementById('themeToggle');
+  var icon = document.getElementById('themeIcon');
+  if (!button) return;
+  function setMode(mode) {
+    var dark = mode === 'dark';
+    document.body.classList.toggle('dark-mode', dark);
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    if (icon) icon.textContent = dark ? '🌙' : '☀️';
+    try { localStorage.setItem('autoJngndeTheme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  var saved = 'light';
+  try { saved = localStorage.getItem('autoJngndeTheme') || 'light'; } catch (e) {}
+  setMode(saved);
+  button.addEventListener('click', function () {
+    setMode(document.body.classList.contains('dark-mode') ? 'light' : 'dark');
+  });
+})();
+</script>
+
+
+<script>
+/* Independent mediator-pages feature; does not alter existing purchase flows. */
+(function(){
+  var profiles = [{"handle":"auto_jngnde","name":"Auto _jngnde","followers":"۱۳۳٫۱ هزار","following":"۲","posts":"—","category":"انیمه و سرگرمی","bio":"محتوای انیمه One Piece و کلیپ‌های مرتبط؛ اطلاعات بر اساس پروفایل موجود در فایل سایت.","source":"اطلاعات قبلی ثبت‌شده در پروژه"},{"handle":"nima_zariif","name":"Nima zarif | نیما ظریف","followers":"حدود ۱٫۶ میلیون","following":"۳۵۸","posts":"۴۲۳","category":"طنز و سرگرمی","bio":"بیوی عمومی کامل از منبع قابل‌اتکا تأیید نشد.","source":"فهرست حوزه طنز و سرگرمی Social Media Loyalty"},{"handle":"vahid.attar77","name":"وحید عطار","followers":"۳٫۷ میلیون","category":"طنز و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"azin___hakhamanesh","name":"آذین پولادخان","followers":"۳٫۳ میلیون","category":"طنز و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"aliesmaili__fun","name":"علی اسماعیلی","followers":"۳ میلیون","category":"طنز و کلیپ فان","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"dubsmash_tube","name":"Dubsmash Tube","followers":"۲٫۹ میلیون","category":"دابسمش و کلیپ","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"clipe.bartar","name":"کلیپ برتر","followers":"۲٫۸ میلیون","category":"کلیپ و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"video__tanz","name":"ویدئو طنز","followers":"۲٫۶ میلیون","category":"ویدئوهای طنز","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"vahidreza_sadeghpour","name":"وحیدرضا صادق‌پور","followers":"۲٫۵ میلیون","category":"کمدی و تولید محتوا","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"bestv.shows","name":"Best V Shows","followers":"۲٫۴ میلیون","category":"فیلم، سریال و سکانس","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"sogang","name":"علیرضا عزازیلی","followers":"۲٫۳ میلیون","category":"طنز و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"ai_babay_funland","name":"AI Baby Funland","followers":"۲٫۲ میلیون","category":"ویدئوهای سرگرمی هوش مصنوعی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"jokopic","name":"Joko Pic","followers":"۲٫۲ میلیون","category":"جوک و طنز","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"sootihaye_bahale_irani","name":"سوتی‌های باحال ایرانی","followers":"۲٫۱ میلیون","category":"سوتی و کلیپ خنده‌دار","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"videoestan","name":"ویدئوستان","followers":"۱٫۹ میلیون","category":"ویدئو و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"behtarine_roz","name":"بهترین روز","followers":"۱٫۸ میلیون","category":"ترفند و طنز","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"tanz.shot","name":"طنز شات","followers":"۱٫۸ میلیون","category":"کلیپ طنز و استوری","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"yasin_hosseinii","name":"یاسین حسینی","followers":"۱٫۷ میلیون","category":"کمدی و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"iran_showman","name":"Iran Showman","followers":"۱٫۷ میلیون","category":"شومن و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"trend.3kans","name":"ترند سه‌کنس","followers":"۱٫۷ میلیون","category":"سکانس‌های برتر","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"paato_maat","name":"پاتو مت","followers":"۱٫۶ میلیون","category":"پیج طنز و فان","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"radiorezaa","name":"رادیو رضا","followers":"۱٫۶ میلیون","category":"سرگرمی و طنز","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"funysho","name":"فانی شو","followers":"۱٫۶ میلیون","category":"کلیپ و خنده","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"fak_famile_darim","name":"فک فامیله داریم؟","followers":"۱٫۵ میلیون","category":"طنز و موقعیت‌های خانوادگی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"abutalebhosseini","name":"ابوطالب حسینی","followers":"۱٫۵ میلیون","category":"کمدی و اجرا","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"videofunclip","name":"ویدیو فان کلیپ","followers":"۱٫۵ میلیون","category":"ویدئوهای فان","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"befunim","name":"بفنونیم","followers":"۱٫۵ میلیون","category":"طنز و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"mykhandeh","name":"مای خنده","followers":"۱٫۴ میلیون","category":"طنز و خنده","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"tanzineeeh","name":"طنزینه","followers":"۱٫۳ میلیون","category":"طنز و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"shirazcute","name":"شیراز کیوت","followers":"۱٫۳ میلیون","category":"سرگرمی و طنز شیرازی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"bebin_funny","name":"ببین فانی","followers":"۱٫۲ میلیون","category":"کلیپ‌های خنده‌دار","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"mamareza_17","name":"ممرضا","followers":"۱٫۲ میلیون","category":"طنز و تولید محتوا","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"irani_dubsmash","name":"ایرانی دابسمش","followers":"۱٫۱ میلیون","category":"دابسمش و کلیپ","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"an_boo_sazan","name":"انبوسازان","followers":"۱٫۱ میلیون","category":"طنز و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"video_4fun","name":"ویدیو فور فان","followers":"۱٫۱ میلیون","category":"ویدئوهای فان","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"izi.khandeh","name":"ایزی خنده","followers":"۱٫۱ میلیون","category":"کلیپ طنز و خنده","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"namakstun","name":"نمکستون","followers":"۱٫۱ میلیون","category":"داستان حیوانات، دوبله و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"smailfarej007","name":"اسماعیل فارج","followers":"۱٫۱ میلیون","category":"بلاگری و تولید محتوا","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"tv.mez","name":"TV Mez","followers":"۱٫۱ میلیون","category":"سرگرمی و ویدئو","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"jokizm","name":"جوکیزم","followers":"۱٫۱ میلیون","category":"جوک و طنز","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"neqabb","name":"نقاب","followers":"۱٫۱ میلیون","category":"طنز و اجرا","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"marjan._.life","name":"مرجان غریب‌زاده","followers":"۱ میلیون","category":"طنز و بلاگری","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"tanznamairan","name":"طنزنما ایران","followers":"۱ میلیون","category":"طنز و کلیپ","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"qom_dorehami","name":"قم دورهمی","followers":"۹۹۷ هزار","category":"طنز و سرگرمی محلی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"benita_zarafshany","name":"بنتیا زرافشانی","followers":"۹۸۰ هزار","category":"بازیگری طنز و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"pumbafuny","name":"پومبا فان","followers":"۸۸۳ هزار","category":"فان و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"dubsmash.irooni","name":"ایران دابسمش","followers":"۸۸۲ هزار","category":"دابسمش و ریلز","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"outlandiiiiiish","name":"Outlandish","followers":"۸۷۸ هزار","category":"کلیپ، موسیقی و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"tanz_turki","name":"طنز ترکی","followers":"۷۸۸ هزار","category":"طنز ترکی و سرگرمی","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"},{"handle":"khande.rise","name":"خنده ریسه","followers":"۷۵۸ هزار","category":"خنده و کلیپ طنز","bio":"حوزه فعالیت بر اساس دسته‌بندی و توضیح عمومی فهرست مرجع؛ جزئیات بیشتر نیازمند بررسی مستقیم پیج است.","source":"Social Media Loyalty؛ فهرست طنز و سرگرمی (آمار تقریبی)"}];
+  var home=document.getElementById("home");
+  var mediator=document.getElementById("mediatorPage");
+  var detail=document.getElementById("mediatorProfileDetail");
+  var list=document.getElementById("mediatorProfiles");
+  var content=document.getElementById("mediatorProfileContent");
+  if(!home||!mediator||!detail||!list||!content)return;
+  function show(page){
+    document.querySelectorAll("main.wrap > .page").forEach(function(p){p.classList.remove("active");});
+    page.classList.add("active");
+    window.scrollTo(0,0);
+  }
+  function initials(p){return p.handle.replace(/[^a-z0-9]/gi,"").slice(0,2).toUpperCase()||"IG";}
+  var profileGroups={million:profiles,medium:[{"handle":"diamond__jewellery","name":"جواهری دایموند / سعید صابری","followers":"613.1 هزار","category":"زیورآلات و جواهر","bio":"معرفی و فروش زیورآلات و جواهرات.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"ehsanluxurylife","name":"احسان محمدی","followers":"595.3 هزار","category":"سبک زندگی و لوکس","bio":"محتوای سبک زندگی و موضوعات لوکس.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"amirreza.dehghan","name":"امیررضا دهقان","followers":"591.6 هزار","category":"بلاگری و سبک زندگی","bio":"تولید محتوای شخصی و سبک زندگی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"aylinfamily","name":"آیلین شریفی","followers":"564.6 هزار","category":"خانواده و سبک زندگی","bio":"محتوای خانوادگی و روزمره.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"jaleb_ajib","name":"جالب عجیب","followers":"557.5 هزار","category":"دانستنی و سرگرمی","bio":"مطالب جالب و سرگرمی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"_.darvish.080._","name":"DarViisH","followers":"550.4 هزار","category":"بلاگری و سرگرمی","bio":"محتوای شخصی و سرگرمی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"saragoodbeauty","name":"سارا گودرزی","followers":"545.4 هزار","category":"زیبایی و آرایش","bio":"محتوای زیبایی و مراقبت.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"darman_pezeshki","name":"درمان پزشکی","followers":"545.2 هزار","category":"سلامت و پزشکی","bio":"مطالب عمومی پزشکی و سلامت؛ برای توصیه درمانی نیست.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"celebrity_mahboob","name":"اخبار و حواشی هنرمندان","followers":"534 هزار","category":"هنر و اخبار هنرمندان","bio":"اخبار و حواشی چهره‌های هنری.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"sym72044","name":"sym72044","followers":"532.9 هزار","category":"بلاگری","bio":"حساب بلاگری؛ توضیح عمومی محدود است.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"rezayaaa","name":"رزایا","followers":"531.6 هزار","category":"مد و زیبایی","bio":"محتوای مد و زیبایی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"ironistyle","name":"ایران فشن","followers":"523.2 هزار","category":"مد و پوشاک","bio":"محتوای مد و استایل.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"reyhooon_daily","name":"ریحانه رجب‌زاده","followers":"505 هزار","category":"سبک زندگی و بلاگری","bio":"محتوای روزمره و سبک زندگی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"behnazbargozide","name":"بهناز برگزیده","followers":"503.8 هزار","category":"بلاگری و سبک زندگی","bio":"محتوای شخصی و سبک زندگی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"ehsan_pahlavan_10","name":"احسان پهلوان","followers":"502.9 هزار","category":"ورزش و فوتبال","bio":"محتوای فوتبالی و ورزشی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"saharshopping1","name":"تهران جردن","followers":"502.7 هزار","category":"فروشگاهی و خرید","bio":"معرفی و فروش محصولات.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"manto__roz","name":"مانتو روز","followers":"484.6 هزار","category":"مد و پوشاک","bio":"معرفی پوشاک و استایل.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"melissa141595","name":"پرستو غنبر‌ی","followers":"484.2 هزار","category":"مد و بلاگری","bio":"محتوای مد و سبک زندگی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"nooshin_kurd_","name":"نوشین سنا","followers":"482.1 هزار","category":"مد و استایل","bio":"محتوای مد و استایل.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"rozhan_masoomi","name":"روژان معصومی","followers":"469.7 هزار","category":"مد و بلاگری","bio":"محتوای شخصی و استایل.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"marziiyeh675190","name":"مرزیه","followers":"461.7 هزار","category":"مد و بلاگری","bio":"محتوای سبک زندگی و پوشش.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"charkhznan","name":"چرخزنان","followers":"458.4 هزار","category":"ورزش و سرگرمی","bio":"محتوای ورزشی و سرگرمی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"tafakore_mosbat_","name":"انرژی مثبت","followers":"456.6 هزار","category":"انگیزشی و موفقیت","bio":"مطالب انگیزشی و موفقیت.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"mandanamani","name":"ماندانا مانی","followers":"454.8 هزار","category":"مد و سبک زندگی","bio":"محتوای مد و سبک زندگی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"hiba__ir","name":"هیبا","followers":"454.5 هزار","category":"بلاگری و سبک زندگی","bio":"محتوای شخصی و روزمره.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"milad__fathiii","name":"میلاد فتحی","followers":"448.4 هزار","category":"بلاگری","bio":"محتوای شخصی و روزمره.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"gloriahardyofficialpage","name":"گلوریا","followers":"447.5 هزار","category":"مد و زیبایی","bio":"محتوای زیبایی و استایل.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"maniyazdanparast","name":"مانیا یزدان‌پرست","followers":"443.9 هزار","category":"مد و بلاگری","bio":"محتوای مد و سبک زندگی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"banooye_shomalii","name":"بانوی شمالی","followers":"441.1 هزار","category":"سبک زندگی","bio":"محتوای سبک زندگی و روزمرگی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"scarf_set","name":"فروشگاه شال و روسری سته","followers":"436.6 هزار","category":"فروشگاهی و پوشاک","bio":"معرفی شال و روسری.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"dokhte_antik","name":"دخت آنتیک","followers":"435.2 هزار","category":"مد و استایل","bio":"محتوای مد و پوشش.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"ali.zamani_1397","name":"علی زمانی","followers":"433.1 هزار","category":"بلاگری","bio":"محتوای شخصی و روزمره.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"daryagol._.kurd","name":"دریا گل","followers":"432.4 هزار","category":"بلاگری و سبک زندگی","bio":"محتوای شخصی و سبک زندگی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"bebin_o_bedan","name":"ببین و بدان","followers":"429 هزار","category":"آموزشی و دانستنی","bio":"مطالب دانستنی و آموزشی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"arta_fitness_","name":"اولین بلاگر ورزشی در ایران","followers":"561.2 هزار","category":"ورزش و فیتنس","bio":"محتوای تمرین و تناسب اندام.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"trx_power","name":"محمدحسن معتضدی","followers":"550.8 هزار","category":"ورزش و فیتنس","bio":"تمرینات TRX و آمادگی جسمانی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"ali_r_es2","name":"علیرضا اسماعیل‌پور","followers":"504 هزار","category":"ورزش و فیتنس","bio":"محتوای ورزشی و تمرین.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"_amir_shirvani","name":"امیر شیروانی","followers":"469.7 هزار","category":"ورزش و سرگرمی","bio":"محتوای ورزشی و ویدئویی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"bodybuilding.com.iran","name":"بادی‌بیلدینگ ایران","followers":"459.8 هزار","category":"بدنسازی","bio":"محتوای بدنسازی و تمرین.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"mahyar.sans","name":"مجید شوغی / مهیار سانس","followers":"427.8 هزار","category":"فیتنس و تمرین","bio":"محتوای تمرینی و فیتنس.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"fitness__farsi","name":"فیتنس رژیم سلامتی","followers":"417 هزار","category":"سلامت و تناسب اندام","bio":"مطالب فیتنس و تغذیه.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"_monafood","name":"مونا ابوالحسنی","followers":"651.1 هزار","category":"آشپزی و غذا","bio":"آموزش و محتوای غذا.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"foodism.iran","name":"فودیسم","followers":"638.8 هزار","category":"رستوران‌گردی و غذا","bio":"معرفی رستوران، کافه و غذا.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"n.vaziri2","name":"نازنینم","followers":"622.6 هزار","category":"آشپزی و چیدمان","bio":"آشپزی و چیدمان خانه.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"ashpaziiiasan","name":"آشپزی آسان","followers":"585.5 هزار","category":"آشپزی","bio":"آموزش آشپزی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"sofre_rangin","name":"سفره رنگین","followers":"544.8 هزار","category":"آشپزی و شیرینی","bio":"آموزش غذا و شیرینی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"leila_vakiili","name":"لیلا وکیلی","followers":"531.1 هزار","category":"آشپزی","bio":"آموزش آشپزی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"amozesh.cake","name":"محمد انصاری","followers":"527.4 هزار","category":"کیک و شیرینی","bio":"آموزش پخت و تزئین کیک.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"ashpazi_asan20","name":"دنیای آشپزی","followers":"490.1 هزار","category":"آشپزی","bio":"آموزش و محتوای آشپزی.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"iranfoodcourt","name":"ایران فودکورت","followers":"462.9 هزار","category":"غذا و رستوران","bio":"معرفی غذا و آموزش.","source":"StarNgage؛ رتبه‌بندی اینستاگرام ایران، دسته‌بندی مرتبط؛ آمار تقریبی و نیازمند تأیید مستقیم"}],low:[{"handle":"chef.javad.javadi","name":"جواد جوادی","followers":"292.7 هزار","category":"آشپزی","bio":"محتوای تخصصی در حوزه آشپزی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"asrare_khorakiha","name":"آشپزی و طبیعت‌گردی","followers":"290.9 هزار","category":"آشپزی و طبیعت‌گردی","bio":"محتوای تخصصی در حوزه آشپزی و طبیعت‌گردی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"kolbehashpazi","name":"کلبه آشپزی","followers":"287.4 هزار","category":"آشپزی","bio":"محتوای تخصصی در حوزه آشپزی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"ahvaz_coffee","name":"اهواز کافه","followers":"281.7 هزار","category":"کافه و غذا","bio":"محتوای تخصصی در حوزه کافه و غذا؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"itsyasminkarimi","name":"یاسمین کریمی","followers":"281.6 هزار","category":"غذا و سبک زندگی","bio":"محتوای تخصصی در حوزه غذا و سبک زندگی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"foodguideiran","name":"پریسا قلی‌پور","followers":"280.1 هزار","category":"راهنمای غذا","bio":"محتوای تخصصی در حوزه راهنمای غذا؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"tarfande_ashpazi","name":"ترفند آشپزی","followers":"279.1 هزار","category":"آشپزی","bio":"محتوای تخصصی در حوزه آشپزی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"restorangardi","name":"رستوران‌گردی و کافه‌گردی","followers":"276 هزار","category":"رستوران‌گردی","bio":"محتوای تخصصی در حوزه رستوران‌گردی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"wodesata","name":"ستایش فرجی","followers":"271.2 هزار","category":"آشپزی","bio":"محتوای تخصصی در حوزه آشپزی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"mahdi.food","name":"مهدی فود","followers":"264 هزار","category":"غذا و معرفی خوراکی","bio":"محتوای تخصصی در حوزه غذا و معرفی خوراکی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"foodaneh","name":"افسانه اسماعیلی","followers":"262 هزار","category":"آشپزی","bio":"محتوای تخصصی در حوزه آشپزی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"gaarson","name":"گارسون","followers":"259.2 هزار","category":"رستوران و غذا","bio":"محتوای تخصصی در حوزه رستوران و غذا؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"shekamoohaaa","name":"شکموها","followers":"255.6 هزار","category":"رستوران‌گردی","bio":"محتوای تخصصی در حوزه رستوران‌گردی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"samar.chef","name":"ثمر هاشمی","followers":"241.7 هزار","category":"آشپزی و قنادی","bio":"محتوای تخصصی در حوزه آشپزی و قنادی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"ashpazkhune_shikpasandann","name":"آشپزخونه شیک‌پسندان","followers":"240.6 هزار","category":"آشپزی","bio":"محتوای تخصصی در حوزه آشپزی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"choco_logo","name":"شوکولوگو","followers":"239 هزار","category":"شکلات و خوراکی","bio":"محتوای تخصصی در حوزه شکلات و خوراکی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"ashpazi_khebreha","name":"آشپزی خبره‌ها","followers":"238.4 هزار","category":"آشپزی","bio":"محتوای تخصصی در حوزه آشپزی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"shirin.tahanan","name":"شیرین تهانان","followers":"237.4 هزار","category":"آشپزی","bio":"محتوای تخصصی در حوزه آشپزی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"ashpaz.tv","name":"آموزش آشپزی شف جعفری","followers":"236.6 هزار","category":"آشپزی","bio":"محتوای تخصصی در حوزه آشپزی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"foodmarket.vip","name":"شف ماهوتچی","followers":"229.6 هزار","category":"غذا و آشپزی","bio":"محتوای تخصصی در حوزه غذا و آشپزی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"mazrae.roghan","name":"مزرعه روغن","followers":"227.9 هزار","category":"مواد غذایی","bio":"محتوای تخصصی در حوزه مواد غذایی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"jamilehsorayaie","name":"جمیله ثریایی","followers":"227.3 هزار","category":"آشپزی ترکی","bio":"محتوای تخصصی در حوزه آشپزی ترکی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"chefsamangolriz","name":"سامان گلریز","followers":"224 هزار","category":"آشپزی و سرآشپزی","bio":"محتوای تخصصی در حوزه آشپزی و سرآشپزی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"donyayeshokolatt","name":"بزرگ‌ترین فروشگاه شکلات ایران","followers":"221.9 هزار","category":"فروشگاهی و خوراکی","bio":"محتوای تخصصی در حوزه فروشگاهی و خوراکی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"samanta_food","name":"سامانتا فود","followers":"221.7 هزار","category":"آشپزی و غذا","bio":"محتوای تخصصی در حوزه آشپزی و غذا؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"isfahan_coffeeshops","name":"کافه‌های اصفهان","followers":"215.7 هزار","category":"کافه‌گردی","bio":"محتوای تخصصی در حوزه کافه‌گردی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"iranfoodcenter","name":"مرکز غذای ایران","followers":"213.1 هزار","category":"غذا و رستوران","bio":"محتوای تخصصی در حوزه غذا و رستوران؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"nazanin_maghouli","name":"نازنین مقولی","followers":"212.6 هزار","category":"بلاگری و سبک زندگی","bio":"محتوای تخصصی در حوزه بلاگری و سبک زندگی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"arash___khosravi","name":"آرش خسروی","followers":"212.1 هزار","category":"غذا و رستوران","bio":"محتوای تخصصی در حوزه غذا و رستوران؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"ghazakadee","name":"غذاکده","followers":"210.3 هزار","category":"آشپزی","bio":"محتوای تخصصی در حوزه آشپزی؛ توضیح بر اساس دسته‌بندی ثبت‌شده در فهرست مرجع.","source":"StarNgage؛ رتبه‌بندی Food اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"perspoliss_fc","name":"هواداران پرسپولیس","followers":"298.8 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"realmadrid___iran","name":"رئال مادرید فن پیج ایران","followers":"292.1 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"andoteymourian","name":"آندرانيک تیموریان","followers":"286.2 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"seyedalireza.ebrahimi","name":"علی ابراهیمی","followers":"282.7 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"fabiojanuario37","name":"فابیو دنیل ژانواریو","followers":"280.7 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"hassantaftian","name":"حسن تفتیان","followers":"279.3 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"sport_ladies","name":"ورزش بانوان","followers":"266.4 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"jafarsalmani97","name":"جعفر سلمانی","followers":"252.1 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"babak_mafi","name":"بابک مافی","followers":"250.5 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"ahmad_eleven","name":"احمدرضا بلوچى","followers":"245.9 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"tractorfc.official","name":"تراکتور اف‌سی","followers":"240.3 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"fcesteghlal_ss","name":"استقلال تهران","followers":"234.9 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"perspolis.fanz","name":"پرسپولیس فنز","followers":"231.7 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"alirezaesteki_","name":"علیرضا استکی","followers":"231.2 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"mehdipashazadeh7","name":"مهدی پاشازاده","followers":"226.4 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"maryam.mohebii","name":"مریم محبی","followers":"226.3 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"amirrabiee","name":"امیر ربیعی","followers":"223.5 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"mehran__raeesi","name":"مهران رئیسی","followers":"222.8 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"athlete_ladies","name":"بانوان ورزشکار","followers":"221.1 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"},{"handle":"foocoball","name":"فوکوبال","followers":"209.7 هزار","category":"ورزش و فوتبال","bio":"محتوای ورزشی و فوتبال؛ دسته‌بندی و تعداد دنبال‌کننده بر اساس فهرست عمومی مرجع.","source":"StarNgage؛ رتبه‌بندی Sports اینستاگرام ایران؛ آمار تقریبی و نیازمند تأیید مستقیم"}] };
+  var tierHeading=document.getElementById("mediatorTierHeading");
+  var currentTier="million";
+  function renderProfiles(tier){
+    currentTier=tier;
+    list.replaceChildren();
+    var current=profileGroups[tier]||profiles;
+    if(tierHeading) tierHeading.textContent=tier==="million"?"پیج‌های ملیونی بزرگ":(tier==="medium"?"پیج‌های متوسط (۴۰۰ تا ۷۰۰ هزار دنبال‌کننده)":"پیج‌های تقریباً کم (۱۰۰ تا ۳۰۰ هزار دنبال‌کننده)");
+    document.querySelectorAll(".mediator-tier-tab").forEach(function(tab){tab.classList.toggle("active",tab.getAttribute("data-tier")===tier);});
+    current.forEach(function(p){
+      var card=document.createElement("button");
+      card.type="button";card.className="mediator-profile-card";
+      var avatar=document.createElement("span");avatar.className="mediator-avatar";avatar.textContent=initials(p);
+      var avatarImg=document.createElement("img");avatarImg.className="mediator-avatar-img";avatarImg.alt="عکس پروفایل @"+p.handle;avatarImg.loading="lazy";avatarImg.referrerPolicy="no-referrer";avatarImg.src="https://unavatar.io/instagram/"+encodeURIComponent(p.handle);
+      avatarImg.onerror=function(){avatarImg.remove();};avatar.appendChild(avatarImg);
+      var info=document.createElement("span");info.className="mediator-card-info";
+      var name=document.createElement("strong");name.textContent=p.name;
+      var stats=document.createElement("small");stats.textContent="@"+p.handle+"  •  دنبال‌کننده: "+p.followers+"  •  "+(p.category||"سرگرمی");
+      info.appendChild(name);info.appendChild(stats);card.appendChild(avatar);card.appendChild(info);
+      card.addEventListener("click",function(){
+        content.replaceChildren();
+        var panel=document.createElement("div");panel.className="mediator-profile-detail";
+        var bigAvatar=document.createElement("div");bigAvatar.className="mediator-detail-avatar";bigAvatar.textContent=initials(p);
+        var bigAvatarImg=document.createElement("img");bigAvatarImg.className="mediator-detail-avatar-img";bigAvatarImg.alt="عکس پروفایل @"+p.handle;bigAvatarImg.loading="lazy";bigAvatarImg.referrerPolicy="no-referrer";bigAvatarImg.src="https://unavatar.io/instagram/"+encodeURIComponent(p.handle);
+        bigAvatarImg.onerror=function(){bigAvatarImg.remove();};bigAvatar.appendChild(bigAvatarImg);
+        var heading=document.createElement("h2");heading.textContent=p.name;
+        var username=document.createElement("p");username.textContent="@"+p.handle;
+        var statsBox=document.createElement("div");statsBox.className="mediator-stats";
+        var stat1=document.createElement("div");stat1.className="mediator-stat";stat1.textContent="دنبال‌کننده‌ها\n"+p.followers;
+        var stat2=document.createElement("div");stat2.className="mediator-stat";stat2.textContent="شناسه پیج\n@"+p.handle;
+        var statCategory=document.createElement("div");statCategory.className="mediator-stat";statCategory.textContent="حوزه فعالیت\n"+(p.category||"سرگرمی");
+        var statRate=document.createElement("div");statRate.className="mediator-stat";statRate.textContent="تعرفه تبلیغات\nاعلام نشده؛ استعلام لازم است";
+        [bigAvatar,heading,username].forEach(function(el){panel.appendChild(el);});
+        statsBox.appendChild(stat1);statsBox.appendChild(stat2);statsBox.appendChild(statCategory);statsBox.appendChild(statRate);
+        if(p.following){var stat3=document.createElement("div");stat3.className="mediator-stat";stat3.textContent="دنبال‌شونده\n"+p.following;statsBox.appendChild(stat3);}
+        if(p.posts && p.posts!=="—"){var stat4=document.createElement("div");stat4.className="mediator-stat";stat4.textContent="تعداد پست\n"+p.posts;statsBox.appendChild(stat4);}
+        var bio=document.createElement("p");bio.textContent="بیو و اطلاعات عمومی: "+p.bio;
+        var source=document.createElement("small");source.textContent=p.source ? "منبع بررسی: "+p.source : "وضعیت: اطلاعات این پروفایل در منابع عمومی قابل‌تأیید پیدا نشد.";
+        var adInfo=document.createElement("p");adInfo.className="mediator-contact-note";adInfo.textContent="شرایط تبلیغ: پذیرش استوری، پست یا ریلز باید مستقیماً با صاحب پیج تأیید شود؛ درج این پیج در فهرست به معنی قرارداد یا تضمین پذیرش تبلیغ نیست.";
+        var actions=document.createElement("div");actions.className="mediator-detail-actions";
+        var note=document.createElement("a");note.className="mediator-profile-link mediator-reserve-link";note.href="https://t.me/Amir1instagram";note.target="_blank";note.rel="noopener";note.textContent="درخواست هماهنگی تبلیغ";
+        actions.appendChild(note);
+        panel.appendChild(statsBox);panel.appendChild(bio);panel.appendChild(adInfo);panel.appendChild(source);panel.appendChild(actions);content.appendChild(panel);
+        show(detail);
+      });
+      list.appendChild(card);
+    });
+  }
+  document.querySelectorAll(".mediator-tier-tab").forEach(function(tab){tab.addEventListener("click",function(){renderProfiles(tab.getAttribute("data-tier"));});});
+  renderProfiles("million");
+  var open=document.getElementById("openMediatorPage");
+  if(open)open.addEventListener("click",function(){show(mediator);});
+  document.querySelectorAll("[data-mediator-back]").forEach(function(b){b.addEventListener("click",function(){show(home);});});
+  document.querySelectorAll("[data-mediator-back-list]").forEach(function(b){b.addEventListener("click",function(){renderProfiles(currentTier);show(mediator);});});
+})();
+</script>
+
+
+<script>
+(function(){
+  // Keep the existing inward-arrow effect lightweight.
+  var holder=document.getElementById('manyEntryArrows');
+  if(holder){
+    var count=100,frag=document.createDocumentFragment();
+    for(var i=0;i<count;i++){
+      var a=document.createElement('span');a.textContent='➤';
+      var angle=(i/count)*Math.PI*2;
+      a.style.left=(50+Math.cos(angle)*49)+'%';a.style.top=(50+Math.sin(angle)*49)+'%';
+      a.style.transform='translate(-50%,-50%) rotate('+(angle*180/Math.PI+180)+'deg)';
+      a.style.animationDelay=((i%12)*0.055)+'s';frag.appendChild(a);
+    }
+    holder.appendChild(frag);
+  }
+
+
+})();
+</script>
+
+</body>
+</html>
